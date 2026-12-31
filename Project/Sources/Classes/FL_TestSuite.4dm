@@ -1,8 +1,8 @@
-Class constructor
-
 property results : Collection
 property passed : Integer
 property failed : Integer
+
+Class constructor
 
 Function runAll() : Object
 	// Comprehensive deterministic acceptance tests covering every BRIEF.md rule.

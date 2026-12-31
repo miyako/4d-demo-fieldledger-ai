@@ -259,7 +259,7 @@ Function verifySnapshotIntegrity($reportID : Integer) : Object
 	If ($rpt=Null)
 		return $util.fail("Report not found."; "ERR_NOT_FOUND")
 	End if 
-	$items:=ds.ReportSnapshotItems.query("reportID = :1 order by ID asc"; $rpt.ID)
+	$items:=ds.ReportSnapshotItems.query("reportID = :1 order by sampleCode asc, analyteCode asc, resultCode asc"; $rpt.ID)
 	$rows:=New collection
 	$critCode:="NONE"
 	$critVer:=0

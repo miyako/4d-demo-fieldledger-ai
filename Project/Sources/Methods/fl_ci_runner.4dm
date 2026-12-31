@@ -4,7 +4,8 @@
 // Supported steps: compile | seed | test | api_live | export_pdfs | verify_persistence | all
 
 var $param : Text
-Get database parameter(User param value; $param)
+var $unused : Integer
+$unused:=Get database parameter(User param value; $param)
 If ($param="")
 	$param:="all"
 End if 
