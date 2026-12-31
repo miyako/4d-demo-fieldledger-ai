@@ -80,6 +80,19 @@
 					"borderStyle": "none",
 					"fill": "transparent"
 				},
+				"btnPrefs_bg": {
+					"type": "rectangle",
+					"left": 1056,
+					"top": 16,
+					"width": 102,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"fill": "#E8ECEA",
+					"stroke": "#AEBBB7",
+					"borderRadius": 6,
+					"strokeWidth": 1
+				},
 				"btnPrefs": {
 					"type": "button",
 					"left": 1056,
@@ -99,7 +112,22 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#13262A",
+					"fontWeight": "bold"
+				},
+				"btnExportPdfs_bg": {
+					"type": "rectangle",
+					"left": 1166,
+					"top": 16,
+					"width": 98,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"fill": "#B38229",
+					"stroke": "transparent",
+					"borderRadius": 6
 				},
 				"btnExportPdfs": {
 					"type": "button",
@@ -120,7 +148,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"lblAppearance": {
 					"type": "input",
@@ -568,6 +599,18 @@
 					"text": "Live ORDA workspace linking monitoring sites, GPS field visits, non-recycled sample IDs, sequential custody transfers, holding-time validation, immutable result revisions, and SHA-256 report snapshots.",
 					"class": "fl-subtitle"
 				},
+				"p1BtnGuide_bg": {
+					"type": "rectangle",
+					"left": 498,
+					"top": 190,
+					"width": 158,
+					"height": 28,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"fill": "#0E6E6B",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p1BtnGuide": {
 					"type": "button",
 					"left": 498,
@@ -587,7 +630,23 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"p1BtnRunTests_bg": {
+					"type": "rectangle",
+					"left": 666,
+					"top": 190,
+					"width": 158,
+					"height": 28,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"fill": "#E8ECEA",
+					"stroke": "#AEBBB7",
+					"borderRadius": 6,
+					"strokeWidth": 1
 				},
 				"p1BtnRunTests": {
 					"type": "button",
@@ -608,7 +667,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#13262A",
+					"fontWeight": "bold"
 				},
 				"p1Kpi1Bg": {
 					"type": "rectangle",
@@ -1387,6 +1449,18 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-input"
 				},
+				"p3BtnEnrich_bg": {
+					"type": "rectangle",
+					"left": 910,
+					"top": 334,
+					"width": 220,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"fill": "#0E6E6B",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p3BtnEnrich": {
 					"type": "button",
 					"left": 910,
@@ -1406,7 +1480,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"p3SitesLbl": {
 					"type": "text",
@@ -1817,6 +1894,18 @@
 					"text": "FIELD VISIT SHEET · READINGS, WEATHER PROVENANCE & ATTACHMENTS",
 					"class": "fl-section"
 				},
+				"p4BtnWeather_bg": {
+					"type": "rectangle",
+					"left": 1050,
+					"top": 464,
+					"width": 194,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "move",
+					"fill": "#0E6E6B",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p4BtnWeather": {
 					"type": "button",
 					"left": 1050,
@@ -1836,7 +1925,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"p4VisitDetail": {
 					"type": "input",
@@ -2358,6 +2450,18 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-input"
 				},
+				"p6BtnPdf_bg": {
+					"type": "rectangle",
+					"left": 792,
+					"top": 190,
+					"width": 180,
+					"height": 28,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"fill": "#B38229",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p6BtnPdf": {
 					"type": "button",
 					"left": 792,
@@ -2377,7 +2481,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"p6EventsLb": {
 					"type": "listbox",
@@ -2837,6 +2944,19 @@
 					"text": "ANALYTICAL RESULTS · IMMUTABLE ORIGINALS & SUPERSEDING REVISIONS",
 					"class": "fl-section"
 				},
+				"p8BtnImmut_bg": {
+					"type": "rectangle",
+					"left": 1050,
+					"top": 72,
+					"width": 210,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"fill": "#E8ECEA",
+					"stroke": "#AEBBB7",
+					"borderRadius": 6,
+					"strokeWidth": 1
+				},
 				"p8BtnImmut": {
 					"type": "button",
 					"left": 1050,
@@ -2856,7 +2976,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#13262A",
+					"fontWeight": "bold"
 				},
 				"p8ResLb": {
 					"type": "listbox",
@@ -3469,6 +3592,18 @@
 					"text": "CONTROLLED REPORTS",
 					"class": "fl-section"
 				},
+				"p10BtnVerify_bg": {
+					"type": "rectangle",
+					"left": 642,
+					"top": 72,
+					"width": 155,
+					"height": 26,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"fill": "#0E6E6B",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p10BtnVerify": {
 					"type": "button",
 					"left": 642,
@@ -3488,7 +3623,22 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"p10BtnPdf_bg": {
+					"type": "rectangle",
+					"left": 807,
+					"top": 72,
+					"width": 155,
+					"height": 26,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"fill": "#B38229",
+					"stroke": "transparent",
+					"borderRadius": 6
 				},
 				"p10BtnPdf": {
 					"type": "button",
@@ -3509,7 +3659,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"p10ReportsLb": {
 					"type": "listbox",
@@ -3883,6 +4036,18 @@
 					"dataSource": "Form.searchScope",
 					"dataSourceTypeHint": "object"
 				},
+				"p11BtnSearch_bg": {
+					"type": "rectangle",
+					"left": 896,
+					"top": 110,
+					"width": 120,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"fill": "#0E6E6B",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p11BtnSearch": {
 					"type": "button",
 					"left": 896,
@@ -3902,7 +4067,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"p11Summary": {
 					"type": "input",
@@ -4154,6 +4322,18 @@
 					"text": "GUIDED END-TO-END ACCEPTANCE WALKTHROUGH",
 					"class": "fl-section"
 				},
+				"p12BtnTests_bg": {
+					"type": "rectangle",
+					"left": 1050,
+					"top": 86,
+					"width": 194,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"fill": "#0E6E6B",
+					"stroke": "transparent",
+					"borderRadius": 6
+				},
 				"p12BtnTests": {
 					"type": "button",
 					"left": 1050,
@@ -4173,7 +4353,10 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"textAlign": "center",
-					"fontSize": 12
+					"fontSize": 12,
+					"fill": "transparent",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"p12GuideText": {
 					"type": "input",
