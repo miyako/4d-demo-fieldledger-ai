@@ -1,13 +1,20 @@
 //%attributes = {"invisible":true}
-// Called via CALL FORM. Navigates to the requested page,
+// Called via CALL FORM. Navigates to the requested page (updating nav highlight if supported),
 // then chains another CALL FORM for the screenshot.
 // The page rendering completes at the end of THIS execution cycle,
 // so the screenshot in the NEXT cycle captures the correct page.
 
 var $page : Integer
 $page:=Form.__page
-If ($page>1)
-	FORM GOTO PAGE($page)
+If ($page<1)
+	$page:=1
+End if 
+If (Form.navigate#Null)
+	Form.navigate($page)
+Else 
+	If ($page>1)
+		FORM GOTO PAGE($page)
+	End if 
 End if 
 
 // Chain: screenshot will run in the next execution cycle,

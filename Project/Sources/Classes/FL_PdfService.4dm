@@ -107,16 +107,17 @@ Function exportCustodyManifest($manifestID : Integer; $targetPath : Text) : Obje
 	For each ($it; $m.items)
 		$s:=$it.sample
 		If ($s#Null)
-			$rows.push(String($s.sampleCode)+"  |  "+String($s.sampleKind)+"  |  "+String($s.matrixType)+"  |  "+String($s.containerType)+"  |  Seal: "+String($s.sealNumber)+"  |  "+String($it.receiptStatus))
+			$rows.push($util.safeText($s.sampleCode)+"  |  "+$util.safeText($s.sampleKind)+"  |  "+$util.safeText($s.matrixType)+"  |  Seal: "+$util.safeText($s.sealNumber)+"  |  "+$util.safeText($it.receiptStatus))
+			$rows.push("    Container: "+$util.safeText($s.containerType)+"  ·  Preservative: "+$util.safeText($s.preservation))
 			For each ($ev; ds.CustodyEvents.query("sampleID = :1 order by sequenceNumber asc"; $s.ID))
-				If ($transfers.length<18)
-					$transfers.push("#"+String($ev.sequenceNumber)+" "+String($s.sampleCode)+"  "+String($ev.eventKind)+"  "+String($ev.eventTimestamp)+"  "+String($ev.fromName)+" -> "+String($ev.toName))
+				If ($transfers.length<16)
+					$transfers.push("#"+String($ev.sequenceNumber)+" "+$util.safeText($s.sampleCode)+"  "+$util.safeText($ev.eventKind)+"  "+$util.safeText($ev.eventTimestamp)+"  "+$util.safeText($ev.fromName)+" → "+$util.safeText($ev.toName))
 				End if 
 			End for each 
 		End if 
 	End for each 
 	var $payload : Object
-	$payload:={title: "CHAIN OF CUSTODY MANIFEST"; subtitle: String($m.manifestCode)+"  ·  "+String($m.labName); metaLeft: "Project: "+String($m.projectCode)+"\nSubmitted: "+String($m.submittedAt)+"\nReceived: "+String($m.receivedAt); metaRight: "Status: "+String($m.manifestStatus)+"\nCooler Temp: "+String($m.coolerTempC)+" °C\nSeals Intact: "+(Bool($m.sealIntactOnReceipt) ? "YES" : "NO (Exception)"); bodyLines: $rows.join("\n"); secondaryHeading: "IMMUTABLE CUSTODY TRANSFER LOG"; secondaryLines: $transfers.join("\n"); footerNote: "Clearbrook Environmental · FieldLedger Native Print Output · Independent of UI Appearance Theme · Printed "+$util.nowIso()}
+	$payload:={title: "CHAIN OF CUSTODY MANIFEST"; subtitle: $util.safeText($m.manifestCode)+"  ·  "+$util.safeText($m.labName); metaLeft: "Project: "+$util.safeText($m.projectCode)+"\nSubmitted: "+$util.safeText($m.submittedAt)+"\nReceived: "+$util.safeText($m.receivedAt); metaRight: "Status: "+$util.safeText($m.manifestStatus)+"\nCooler Temp: "+$util.safeText($m.coolerTempC)+" °C\nSeals Intact: "+(Bool($m.sealIntactOnReceipt) ? "YES" : "NO (Exception)"); bodyLines: $rows.join("\n"); secondaryHeading: "IMMUTABLE CUSTODY TRANSFER LOG"; secondaryLines: $transfers.join("\n"); footerNote: "Clearbrook Environmental · FieldLedger Native Print Output · Independent of UI Appearance Theme · Printed "+$util.nowIso()}
 	return This.printFormToPdf("Print_CustodyManifest"; $payload; $targetPath)
 
 Function exportReportSnapshot($reportID : Integer; $targetPath : Text) : Object
@@ -134,14 +135,20 @@ Function exportReportSnapshot($reportID : Integer; $targetPath : Text) : Object
 	$snap:=ds.ReportSnapshotItems.query("reportID = :1 order by sampleCode asc, analyteCode asc"; $rpt.ID)
 	$lines:=New collection
 	$excLines:=New collection
+	var $rejNote : Text
+	var $provNote : Text
+	var $combinedNote : Text
 	For each ($it; $snap)
-		$lines.push(String($it.sampleCode)+"  |  "+String($it.analyteCode)+" ("+String($it.methodCode)+")  |  "+String($it.resultDisplay)+"  |  Limit: "+String($it.criterionLimit)+"  |  "+String($it.exceedanceStatus))
-		If (String($it.exceedanceStatus)="Exceedance") || (String($it.exceedanceStatus)="Rejected")
-			$excLines.push("• "+String($it.sampleCode)+" · "+String($it.analyteName)+": "+String($it.resultDisplay)+" ["+String($it.exceedanceStatus)+"]  "+String($it.rejectionReason)+String($it.provenanceNote))
+		$lines.push($util.safeText($it.sampleCode)+"  |  "+$util.safeText($it.analyteCode)+" ("+$util.safeText($it.methodCode)+")  |  "+$util.safeText($it.resultDisplay)+"  |  Limit: "+$util.safeText($it.criterionLimit)+"  |  "+$util.safeText($it.exceedanceStatus))
+		If ($util.safeText($it.exceedanceStatus)="Exceedance") || ($util.safeText($it.exceedanceStatus)="Rejected")
+			$rejNote:=$util.safeText($it.rejectionReason)
+			$provNote:=$util.safeText($it.provenanceNote)
+			$combinedNote:=(($rejNote#"") && ($provNote#"")) ? ($rejNote+" — "+$provNote) : ($rejNote+$provNote)
+			$excLines.push("• "+$util.safeText($it.sampleCode)+" · "+$util.safeText($it.analyteName)+": "+$util.safeText($it.resultDisplay)+" ["+$util.safeText($it.exceedanceStatus)+"]"+(($combinedNote#"") ? ("\n   "+$combinedNote) : ""))
 		End if 
 	End for each 
 	var $payload : Object
-	$payload:={title: "CONTROLLED ANALYTICAL REPORT SNAPSHOT"; subtitle: String($rpt.reportCode)+"  ·  "+String($rpt.reportTitle); metaLeft: "Project: "+String($rpt.projectCode)+" — "+String($rpt.projectName)+"\nCriteria Frozen: "+String($rpt.criteriaLabel)+"\nSamples: "+String($rpt.totalSamples)+"   Results: "+String($rpt.totalResults)+"   Exceedances: "+String($rpt.exceedanceCount)+"   Rejected: "+String($rpt.rejectedCount); metaRight: "Status: "+String($rpt.reportStatus)+" (v"+String($rpt.versionNumber)+")\nIssued: "+String($rpt.issuedAt)+"\nSHA-256: "+Substring(String($rpt.snapshotHash); 1; 24)+"..."; bodyLines: $lines.join("\n"); secondaryHeading: "EXCEEDANCES, REJECTIONS & REVISION PROVENANCE"; secondaryLines: $excLines.join("\n"); signatureBlock: "Prepared: "+String($rpt.preparedByName)+"   |   Reviewed: "+String($rpt.reviewedByName)+"   |   Approved: "+String($rpt.approvedByName)+"\n"+String($rpt.signatureText); footerNote: "Controlled Immutable Snapshot — Future criteria revisions will NOT rewrite this issued report. Clearbrook Environmental."}
+	$payload:={title: "CONTROLLED ANALYTICAL REPORT SNAPSHOT"; subtitle: $util.safeText($rpt.reportCode)+"  ·  "+$util.safeText($rpt.reportTitle); metaLeft: "Project: "+$util.safeText($rpt.projectCode)+"\nCriteria Frozen: "+$util.safeText($rpt.criteriaLabel)+"\nSamples: "+String($rpt.totalSamples)+"  ·  Results: "+String($rpt.totalResults)+"  ·  Exc.: "+String($rpt.exceedanceCount)+"  ·  Rej.: "+String($rpt.rejectedCount); metaRight: "Status: "+$util.safeText($rpt.reportStatus)+" (v"+String($rpt.versionNumber)+")\nIssued: "+$util.safeText($rpt.issuedAt)+"\nSHA-256: "+Substring($util.safeText($rpt.snapshotHash); 1; 22)+"..."; bodyLines: $lines.join("\n"); secondaryHeading: "EXCEEDANCES, REJECTIONS & REVISION PROVENANCE"; secondaryLines: $excLines.join("\n"); signatureBlock: "Prepared: "+$util.safeText($rpt.preparedByName)+"   |   Reviewed: "+$util.safeText($rpt.reviewedByName)+"   |   Approved: "+$util.safeText($rpt.approvedByName)+"\n"+$util.safeText($rpt.signatureText); footerNote: "Controlled Immutable Snapshot — Future criteria revisions will NOT rewrite this issued report. Clearbrook Environmental."}
 	return This.printFormToPdf("Print_ReportSnapshot"; $payload; $targetPath)
 
 Function exportContainerLabels($projectID : Integer; $targetPath : Text) : Object
@@ -187,5 +194,5 @@ Function exportProjectBrochure($projectID : Integer; $targetPath : Text) : Objec
 		$siteLines.push(String($s.siteCode)+" — "+String($s.siteName)+" ("+String($s.matrixDefault)+", "+String($s.coordsDisplay)+")")
 	End for each 
 	var $payload : Object
-	$payload:={title: "FIELDLEDGER BY CLEARBROOK ENVIRONMENTAL"; subtitle: "Defensible Environmental Sampling & Laboratory Chain of Custody"; metaLeft: "Featured Project: "+String($proj.projectCode)+"\nClient: "+String($proj.clientName)+"\nTotal Projects: "+String(ds.Projects.all().length)+"   Sites: "+String(ds.Sites.all().length)+"   Samples: "+String(ds.Samples.all().length)+"\nCustody Events: "+String(ds.CustodyEvents.all().length)+"   Results: "+String(ds.AnalyticalResults.all().length)+"   Issued Reports: "+String(ds.Reports.query("reportStatus = :1"; "Issued").length); metaRight: "Native 4D 21 Desktop Application\n24-Table Relational ORDA Schema\nSHA-256 Frozen Report Snapshots\nOpen-Meteo & Nominatim Live APIs"; bodyLines: $siteLines.join("\n"); summary: String($proj.objectives)+"\n\nKey Controls Enforced:\n• Unique, never-recycled sample IDs via append-only SampleCodeRegistry tombstones\n• Sequential custodian-verified Chain of Custody with seal & temperature tracking\n• Matrix, container, preservation, and holding-time validation at submission & receipt\n• Immutable original lab results with superseding revision provenance\n• Versioned regulatory criteria that never rewrite issued report snapshots\n• Mandatory QA and multi-scientist review gates prior to report issuance"; footerNote: "Clearbrook Environmental · Native 4D Print Output · "+$util.nowIso()}
+	$payload:={title: "FIELDLEDGER BY CLEARBROOK ENVIRONMENTAL"; subtitle: "Defensible Environmental Sampling & Laboratory Chain of Custody"; metaLeft: "Featured Project: "+$util.safeText($proj.projectCode)+"\nClient: "+$util.safeText($proj.clientName)+"\nProjects: "+String(ds.Projects.all().length)+"  ·  Sites: "+String(ds.Sites.all().length)+"  ·  Samples: "+String(ds.Samples.all().length)+"\nCustody: "+String(ds.CustodyEvents.all().length)+"  ·  Results: "+String(ds.AnalyticalResults.all().length)+"  ·  Issued: "+String(ds.Reports.query("reportStatus = :1"; "Issued").length); metaRight: "Native 4D 21 Desktop Application\n24-Table Relational ORDA Schema\nSHA-256 Frozen Report Snapshots\nOpen-Meteo & Nominatim Live APIs"; bodyLines: $siteLines.join("\n"); summary: $util.safeText($proj.objectives)+"\n\nKey Controls Enforced:\n• Unique, never-recycled sample IDs\n  (SampleCodeRegistry tombstones)\n• Sequential custodian-verified CoC\n  with seal & temperature tracking\n• Matrix, container, preservation &\n  holding-time validation gates\n• Immutable lab results with linked\n  superseding revision provenance\n• Versioned regulatory criteria that\n  never rewrite issued reports\n• Mandatory QA & dual-scientist\n  sign-off before report issuance"; footerNote: "Clearbrook Environmental · Native 4D Print Output · "+$util.nowIso()}
 	return This.printFormToPdf("Print_ProjectBrochure"; $payload; $targetPath)

@@ -102,7 +102,7 @@
 					"type": "input",
 					"left": 40,
 					"top": 142,
-					"width": 260,
+					"width": 248,
 					"height": 68,
 					"sizingX": "fixed",
 					"sizingY": "fixed",
@@ -114,13 +114,14 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-meta",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"metaRight": {
 					"type": "input",
-					"left": 312,
+					"left": 318,
 					"top": 142,
-					"width": 244,
+					"width": 238,
 					"height": 68,
 					"sizingX": "fixed",
 					"sizingY": "fixed",
@@ -132,7 +133,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-meta",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"footerRule": {
 					"type": "rectangle",
@@ -189,7 +191,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-body",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"secHdr": {
 					"type": "input",
@@ -225,7 +228,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-body",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"sigBox": {
 					"type": "rectangle",
@@ -264,7 +268,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-meta",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				}
 			}
 		}

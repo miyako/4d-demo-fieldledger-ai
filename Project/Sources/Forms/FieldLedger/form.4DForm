@@ -89,13 +89,17 @@
 					"sizingX": "move",
 					"sizingY": "fixed",
 					"text": "Preferences",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-secondary",
 					"method": "ObjectMethods/btnPrefs.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"btnExportPdfs": {
 					"type": "button",
@@ -106,13 +110,17 @@
 					"sizingX": "move",
 					"sizingY": "fixed",
 					"text": "Export PDFs",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-brass",
 					"method": "ObjectMethods/btnExportPdfs.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"lblAppearance": {
 					"type": "input",
@@ -199,13 +207,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Dashboard",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-active",
 					"method": "ObjectMethods/navDashboard.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#0E6E6B",
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
 				},
 				"navSchedule": {
 					"type": "button",
@@ -216,13 +231,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Schedule & Plans",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navSchedule.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navSites": {
 					"type": "button",
@@ -233,13 +255,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Sites & Map",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navSites.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navVisits": {
 					"type": "button",
@@ -250,13 +279,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Field Visits",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navVisits.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navSamples": {
 					"type": "button",
@@ -267,13 +303,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Samples & Bottles",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navSamples.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navCustody": {
 					"type": "button",
@@ -284,13 +327,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Chain of Custody",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navCustody.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navLabs": {
 					"type": "button",
@@ -301,13 +351,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Lab Submissions",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navLabs.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navResults": {
 					"type": "button",
@@ -318,13 +375,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Results & Revisions",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navResults.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navCriteria": {
 					"type": "button",
@@ -335,13 +399,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Exceedances & Criteria",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navCriteria.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navReports": {
 					"type": "button",
@@ -352,13 +423,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Reports & Snapshots",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navReports.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navSearch": {
 					"type": "button",
@@ -369,13 +447,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Global Search",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navSearch.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"navAudit": {
 					"type": "button",
@@ -386,13 +471,20 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "  Audit & Walkthrough",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/navAudit.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				},
 				"btnRefreshAll": {
 					"type": "button",
@@ -403,13 +495,20 @@
 					"sizingX": "fixed",
 					"sizingY": "move",
 					"text": "  Refresh Workspace",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-nav-btn",
 					"method": "ObjectMethods/btnRefreshAll.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "left",
+					"fontSize": 12,
+					"fill": "#163238",
+					"stroke": "#DCE8E7",
+					"fontWeight": "normal"
 				}
 			}
 		},
@@ -478,13 +577,17 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "Guided Walkthrough",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-primary",
 					"method": "ObjectMethods/p1BtnGuide.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p1BtnRunTests": {
 					"type": "button",
@@ -495,13 +598,17 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "Run Acceptance Tests",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-secondary",
 					"method": "ObjectMethods/p1BtnRunTests.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p1Kpi1Bg": {
 					"type": "rectangle",
@@ -1289,13 +1396,17 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "Enrich Weather & Geocode",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-primary",
 					"method": "ObjectMethods/p3BtnEnrich.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p3SitesLbl": {
 					"type": "text",
@@ -1715,13 +1826,17 @@
 					"sizingX": "move",
 					"sizingY": "move",
 					"text": "Fetch Live Weather API",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-primary",
 					"method": "ObjectMethods/p4BtnWeather.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p4VisitDetail": {
 					"type": "input",
@@ -2252,13 +2367,17 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "Export Manifest PDF",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-brass",
 					"method": "ObjectMethods/p6BtnPdf.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p6EventsLb": {
 					"type": "listbox",
@@ -2727,13 +2846,17 @@
 					"sizingX": "move",
 					"sizingY": "fixed",
 					"text": "Test Immutability Guard",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-secondary",
 					"method": "ObjectMethods/p8BtnImmut.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p8ResLb": {
 					"type": "listbox",
@@ -3355,13 +3478,17 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "Verify SHA-256 Hash",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-primary",
 					"method": "ObjectMethods/p10BtnVerify.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p10BtnPdf": {
 					"type": "button",
@@ -3372,13 +3499,17 @@
 					"sizingX": "fixed",
 					"sizingY": "fixed",
 					"text": "Export Report PDF",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-brass",
 					"method": "ObjectMethods/p10BtnPdf.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p10ReportsLb": {
 					"type": "listbox",
@@ -3761,13 +3892,17 @@
 					"sizingX": "move",
 					"sizingY": "fixed",
 					"text": "Search",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-primary",
 					"method": "ObjectMethods/p11BtnSearch.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p11Summary": {
 					"type": "input",
@@ -4028,13 +4163,17 @@
 					"sizingX": "move",
 					"sizingY": "fixed",
 					"text": "Run Acceptance Suite",
-					"style": "flat",
+					"style": "custom",
 					"focusable": false,
 					"class": "fl-btn-primary",
 					"method": "ObjectMethods/p12BtnTests.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center",
+					"fontSize": 12
 				},
 				"p12GuideText": {
 					"type": "input",

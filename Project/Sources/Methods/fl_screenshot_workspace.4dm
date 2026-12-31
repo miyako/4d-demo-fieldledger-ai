@@ -1,6 +1,6 @@
 //%attributes = {"invisible":true}
 // Runtime screenshot helper specifically for FieldLedger workspace.
-// Usage: 4D --project Project/FieldLedger.4DProject --skip-onstartup --startup-method fl_screenshot_workspace --user-param "Page:/PACKAGE/docs/screenshots/out.png"
+// Usage: 4D --project Project/FieldLedger.4DProject --skip-onstartup --startup-method fl_screenshot_workspace --user-param "Page:/PACKAGE/docs/screenshots/out.png[:dark|:light]"
 // (Do NOT pass --headless; full 4D GUI is required for DIALOG + CALL FORM + FORM SCREENSHOT.)
 
 var $userParamValue : Text
@@ -21,13 +21,27 @@ If ($formPage<1)
 	$formPage:=1
 End if 
 
+var $colorScheme : Text
+$colorScheme:=""
+var $lastToken : Text
+$lastToken:=Lowercase(String($params[$params.length-1]))
 var $screenshotPath : Text
-$screenshotPath:=$params.slice(1).join(":")
+If ($params.length>=3) && (($lastToken="dark") || ($lastToken="light"))
+	$colorScheme:=$lastToken
+	$screenshotPath:=$params.slice(1; $params.length-1).join(":")
+Else 
+	$screenshotPath:=$params.slice(1).join(":")
+End if 
+
+If ($colorScheme="dark") || ($colorScheme="light")
+	SET APPLICATION COLOR SCHEME($colorScheme)
+End if 
 
 var $ctrl : cs.FL_WorkspaceController
 $ctrl:=cs.FL_WorkspaceController.new()
 $ctrl.__page:=$formPage
 $ctrl.__screenshotPath:=$screenshotPath
+$ctrl.__colorScheme:=$colorScheme
 
 var $window : Integer
 $window:=Open form window("FieldLedger"; Plain form window; Horizontally centered; Vertically centered)

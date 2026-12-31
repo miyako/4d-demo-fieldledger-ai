@@ -79,8 +79,8 @@
 		fontWeight: bold;
 	}
 	.fl-nav-btn, button.fl-nav-btn {
-		fill: transparent;
-		stroke: #E4ECEB;
+		fill: #163238;
+		stroke: #DCE8E7;
 		borderStyle: none;
 		textAlign: left;
 		fontSize: 12px;
@@ -104,9 +104,9 @@
 		fontWeight: bold;
 	}
 	.fl-btn-secondary, button.fl-btn-secondary {
-		fill: #EAE5D9;
+		fill: #E4DFD4;
 		stroke: #163238;
-		borderStyle: solid;
+		borderStyle: none;
 		borderRadius: 6;
 		textAlign: center;
 		fontSize: 12px;
@@ -227,7 +227,7 @@
 		fontWeight: bold;
 	}
 	.fl-nav-btn, button.fl-nav-btn {
-		fill: transparent;
+		fill: #0B1518;
 		stroke: #C9D8D8;
 		borderStyle: none;
 		textAlign: left;
@@ -254,7 +254,7 @@
 	.fl-btn-secondary, button.fl-btn-secondary {
 		fill: #263B41;
 		stroke: #EEF3F2;
-		borderStyle: solid;
+		borderStyle: none;
 		borderRadius: 6;
 		textAlign: center;
 		fontSize: 12px;

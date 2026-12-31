@@ -114,7 +114,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-meta",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"metaRight": {
 					"type": "input",
@@ -132,7 +133,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-meta",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"footerRule": {
 					"type": "rectangle",
@@ -189,7 +191,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-body",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				},
 				"secHdr": {
 					"type": "input",
@@ -225,7 +228,8 @@
 					"scrollbarVertical": "automatic",
 					"class": "fl-print-body",
 					"borderStyle": "none",
-					"fill": "transparent"
+					"fill": "transparent",
+					"wordwrap": "normal"
 				}
 			}
 		}

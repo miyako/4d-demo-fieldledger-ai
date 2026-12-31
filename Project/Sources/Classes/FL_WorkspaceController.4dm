@@ -2,6 +2,7 @@
 
 property __page : Integer
 property __screenshotPath : Text
+property __colorScheme : Text
 
 property activePage : Integer
 property pageTitle : Text
@@ -95,7 +96,7 @@ Function onLoad()
 	var $prefsSvc : cs.FL_PrefsService:=cs.FL_PrefsService.new()
 	This.prefs:=$prefsSvc.load()
 	var $scheme : Text:=Get application color scheme
-	This.appearanceBadge:=String(This.prefs.themeName)+" · "+$scheme
+	This.appearanceBadge:=String(This.prefs.themeName)+" · "+(($scheme="inherited") ? "system" : $scheme)
 	If (This.__page#Null) && (This.__page>=1) && (This.__page<=12)
 		This.activePage:=This.__page
 	Else 
@@ -120,18 +121,25 @@ Function refreshAll()
 	// Projects
 	This.projectsList:=ds.Projects.all().orderBy("projectCode asc")
 	// Exceptions feed (holding-time rejections, custody exceptions, exceedances, pending reviews)
+	var $util : cs.FL_Util:=cs.FL_Util.new()
 	This.exceptionsList:=New collection
 	var $rt : cs.SampleRequestedTestsEntity
+	var $detail : Text
 	For each ($rt; ds.SampleRequestedTests.query("testStatus = :1"; "Rejected"))
-		This.exceptionsList.push({kind: "Holding Time"; code: ($rt.sample#Null) ? String($rt.sample.sampleCode) : ""; severity: "Warning"; message: (($rt.method#Null) ? String($rt.method.methodCode) : "")+" rejected: "+String($rt.rejectionReason)})
+		$detail:=$util.safeText($rt.rejectionReason)
+		This.exceptionsList.push({kind: "Holding Time"; code: ($rt.sample#Null) ? $util.safeText($rt.sample.sampleCode) : ""; severity: "Warning"; message: (($rt.method#Null) ? $util.safeText($rt.method.methodCode) : "")+" rejected"+(($detail#"") ? (": "+$detail) : "")})
 	End for each 
 	var $ar : cs.AnalyticalResultsEntity
 	For each ($ar; ds.AnalyticalResults.query("isCurrent = true and exceedanceStatus = :1"; "Exceedance"))
-		This.exceptionsList.push({kind: "Exceedance"; code: String($ar.sampleCode); severity: "High"; message: String($ar.analyteName)+" = "+String($ar.displayValue)+" vs "+String($ar.criteriaSummary)})
+		This.exceptionsList.push({kind: "Exceedance"; code: $util.safeText($ar.sampleCode); severity: "High"; message: $util.safeText($ar.analyteName)+" = "+$util.safeText($ar.displayValue)+" vs "+$util.safeText($ar.criteriaSummary)})
 	End for each 
 	var $ce : cs.CustodyEventsEntity
 	For each ($ce; ds.CustodyEvents.query("exceptionFlag = true order by eventTimestamp desc"))
-		This.exceptionsList.push({kind: "Custody Seal"; code: String($ce.sampleCode); severity: "Warning"; message: String($ce.eventKind)+": "+String($ce.exceptionDetail)})
+		$detail:=$util.safeText($ce.exceptionDetail)
+		If ($detail="")
+			$detail:=$util.safeText($ce.conditionNotes)
+		End if 
+		This.exceptionsList.push({kind: "Custody Seal"; code: $util.safeText($ce.sampleCode); severity: "Warning"; message: $util.safeText($ce.eventKind)+(($detail#"") ? (": "+$detail) : " (seal/condition flag)")})
 	End for each 
 	// Plans
 	This.plansList:=ds.SamplingPlans.all().orderBy("plannedDate desc")
@@ -238,6 +246,32 @@ Function navigate($page : Integer)
 			This.pageTitle:="Audit Log & Guided Walkthrough"
 	End case 
 	FORM GOTO PAGE($page)
+	This.updateNavHighlight()
+
+Function updateNavHighlight()
+	var $names : Collection
+	$names:=New collection("navDashboard"; "navSchedule"; "navSites"; "navVisits"; "navSamples"; "navCustody"; "navLabs"; "navResults"; "navCriteria"; "navReports"; "navSearch"; "navAudit")
+	var $i : Integer
+	var $nm : Text
+	var $inactiveBg : Integer
+	var $inactiveFg : Integer
+	var $activeBg : Integer
+	var $activeFg : Integer
+	$inactiveBg:=0x00163238
+	$inactiveFg:=0x00DCE8E7
+	$activeBg:=0x000E6E6B
+	$activeFg:=0x00FFFFFF
+	For ($i; 1; $names.length)
+		$nm:=$names[$i-1]
+		If ($i=This.activePage)
+			OBJECT SET RGB COLORS(*; $nm; $activeFg; $activeBg)
+			OBJECT SET FONT STYLE(*; $nm; Bold)
+		Else 
+			OBJECT SET RGB COLORS(*; $nm; $inactiveFg; $inactiveBg)
+			OBJECT SET FONT STYLE(*; $nm; Plain)
+		End if 
+	End for 
+	OBJECT SET RGB COLORS(*; "btnRefreshAll"; $inactiveFg; $inactiveBg)
 
 Function loadPlanItems()
 	This.planItemsList:=New collection
@@ -254,25 +288,28 @@ Function updateSiteDetail()
 		This.siteDetailText:="Select a monitoring site to inspect coordinates, elevation, and reverse-geocoding provenance."
 		return 
 	End if 
+	var $util : cs.FL_Util:=cs.FL_Util.new()
 	var $s : cs.SitesEntity:=This.selectedSite
-	This.siteDetailText:=String($s.siteCode)+" — "+String($s.siteName)+"\nMatrix: "+String($s.matrixDefault)+"   |   Coords: "+String($s.coordsDisplay)+" ("+String($s.datum)+")   |   Elev: "+String($s.elevationM)+" m\nMunicipality: "+String($s.municipality)+"   |   Region: "+String($s.regionName)+"\nGeocoded Place: "+String($s.geocodedPlace)+"\nElevation Source: "+String($s.elevationSource)+"   |   Last Enriched: "+String($s.lastEnrichedAt)
+	This.siteDetailText:=$util.safeText($s.siteCode)+" — "+$util.safeText($s.siteName)+"\nMatrix: "+$util.safeText($s.matrixDefault)+"   |   Coords: "+$util.safeText($s.coordsDisplay)+" ("+$util.safeText($s.datum)+")   |   Elev: "+$util.safeText($s.elevationM)+" m\nMunicipality: "+$util.safeText($s.municipality)+"   |   Region: "+$util.safeText($s.regionName)+"\nGeocoded Place: "+$util.safeText($s.geocodedPlace)+"\nElevation Source: "+$util.safeText($s.elevationSource)+"   |   Last Enriched: "+$util.safeText($s.lastEnrichedAt)
 
 Function updateVisitDetail()
 	If (This.selectedVisit=Null)
 		This.visitDetailText:="Select a field visit to view weather provenance, field readings, and deviations."
 		return 
 	End if 
+	var $util : cs.FL_Util:=cs.FL_Util.new()
 	var $v : cs.FieldVisitsEntity:=This.selectedVisit
-	This.visitDetailText:=String($v.visitCode)+"  ·  Site "+String($v.siteCode)+"  ·  "+String($v.visitDate)+" ("+String($v.arrivalTime)+"–"+String($v.departureTime)+")\nSampler: "+String($v.samplerName)+"   |   Status: "+String($v.visitStatus)+"\nWeather: "+String($v.weatherSummary)+"   |   Wind: "+String($v.windKph)+" km/h   |   Source: "+String($v.weatherSource)+"\nField Readings: pH "+String($v.fieldPh)+"  ·  EC "+String($v.fieldEcUs)+" uS/cm  ·  Temp "+String($v.fieldTempC)+" °C  ·  DO "+String($v.fieldDoMgL)+" mg/L  ·  Turbidity "+String($v.fieldTurbidityNtu)+" NTU\nDeviations: "+String($v.deviations)+"\nAttachments: "+String($v.attachmentRefs)
+	This.visitDetailText:=$util.safeText($v.visitCode)+"  ·  Site "+$util.safeText($v.siteCode)+"  ·  "+$util.safeText($v.visitDate)+" ("+$util.safeText($v.arrivalTime)+"–"+$util.safeText($v.departureTime)+")\nSampler: "+$util.safeText($v.samplerName)+"   |   Status: "+$util.safeText($v.visitStatus)+"\nWeather: "+$util.safeText($v.weatherSummary)+"   |   Wind: "+$util.safeText($v.windKph)+" km/h   |   Source: "+$util.safeText($v.weatherSource)+"\nField Readings: pH "+$util.safeText($v.fieldPh)+"  ·  EC "+$util.safeText($v.fieldEcUs)+" uS/cm  ·  Temp "+$util.safeText($v.fieldTempC)+" °C  ·  DO "+$util.safeText($v.fieldDoMgL)+" mg/L  ·  Turbidity "+$util.safeText($v.fieldTurbidityNtu)+" NTU\nDeviations: "+$util.safeText($v.deviations)+"\nAttachments: "+$util.safeText($v.attachmentRefs)
 
 Function loadRequestedTests()
 	This.requestedTestsList:=New collection
 	If (This.selectedSample=Null)
 		return 
 	End if 
+	var $util : cs.FL_Util:=cs.FL_Util.new()
 	var $rt : cs.SampleRequestedTestsEntity
 	For each ($rt; ds.SampleRequestedTests.query("sampleID = :1"; This.selectedSample.ID))
-		This.requestedTestsList.push({analyte: ($rt.analyte#Null) ? String($rt.analyte.analyteName) : ""; method: ($rt.method#Null) ? String($rt.method.methodCode) : ""; status: String($rt.testStatus); compatibility: String($rt.compatibilityStatus); deadline: String($rt.holdingDeadlineAt); reason: String($rt.rejectionReason)})
+		This.requestedTestsList.push({analyte: ($rt.analyte#Null) ? $util.safeText($rt.analyte.analyteName) : ""; method: ($rt.method#Null) ? $util.safeText($rt.method.methodCode) : ""; status: $util.safeText($rt.testStatus); compatibility: $util.safeText($rt.compatibilityStatus); deadline: $util.safeText($rt.holdingDeadlineAt); reason: $util.safeText($rt.rejectionReason)})
 	End for each 
 
 Function loadCustodyTimeline()
@@ -281,11 +318,17 @@ Function loadCustodyTimeline()
 		This.custodyDetailText:="Select a sample to inspect its immutable custody chain."
 		return 
 	End if 
+	var $util : cs.FL_Util:=cs.FL_Util.new()
 	var $s : cs.SamplesEntity:=This.selectedCustodySample
-	This.custodyDetailText:=String($s.sampleCode)+"  ·  Current Custodian: "+String($s.custodianName)+"  ·  Seal: "+String($s.sealNumber)+"  ·  Status: "+String($s.lifecycleStatus)
+	This.custodyDetailText:=$util.safeText($s.sampleCode)+"  ·  Current Custodian: "+$util.safeText($s.custodianName)+"  ·  Seal: "+$util.safeText($s.sealNumber)+"  ·  Status: "+$util.safeText($s.lifecycleStatus)
 	var $ev : cs.CustodyEventsEntity
+	var $det : Text
 	For each ($ev; ds.CustodyEvents.query("sampleID = :1 order by sequenceNumber asc"; $s.ID))
-		This.custodyEventsList.push({seq: Num($ev.sequenceNumber); eventKind: String($ev.eventKind); timestamp: String($ev.eventTimestamp); fromName: String($ev.fromName); toName: String($ev.toName); seal: String($ev.sealLabel); temp: ($ev.temperatureC#Null) ? (String($ev.temperatureC)+" °C") : "—"; detail: String($ev.exceptionDetail)})
+		$det:=$util.safeText($ev.exceptionDetail)
+		If ($det="")
+			$det:=$util.safeText($ev.conditionNotes)
+		End if 
+		This.custodyEventsList.push({seq: Num($ev.sequenceNumber); eventKind: $util.safeText($ev.eventKind); timestamp: $util.safeText($ev.eventTimestamp); fromName: $util.safeText($ev.fromName); toName: $util.safeText($ev.toName); seal: $util.safeText($ev.sealLabel); temp: ($ev.temperatureC#Null) ? (String($ev.temperatureC)+" °C") : "—"; detail: $det})
 	End for each 
 
 Function loadManifestItems()
@@ -303,8 +346,11 @@ Function updateResultDetail()
 		This.resultDetailText:="Select an analytical result to inspect provenance and revision lineage."
 		return 
 	End if 
+	var $util : cs.FL_Util:=cs.FL_Util.new()
 	var $r : cs.AnalyticalResultsEntity:=This.selectedResult
-	This.resultDetailText:=String($r.resultCode)+"  ·  "+String($r.revisionLabel)+"  ·  Exceedance: "+String($r.exceedanceStatus)+"  ·  Review: "+String($r.reviewStatus)+"\nValue: "+String($r.displayValue)+"   |   Detection Limit: "+String($r.detectionLimit)+" "+String($r.unit)+"   |   Criterion: "+String($r.criteriaSummary)+"\nSupersede Reason: "+String($r.supersedeReason)+"   |   Review Notes: "+String($r.reviewNotes)
+	var $supReason : Text:=$util.safeText($r.supersedeReason)
+	var $revNotes : Text:=$util.safeText($r.reviewNotes)
+	This.resultDetailText:=$util.safeText($r.resultCode)+"  ·  "+$util.safeText($r.revisionLabel)+"  ·  Exceedance: "+$util.safeText($r.exceedanceStatus)+"  ·  Review: "+$util.safeText($r.reviewStatus)+"\nValue: "+$util.safeText($r.displayValue)+"   |   Detection Limit: "+$util.safeText($r.detectionLimit)+" "+$util.safeText($r.unit)+"   |   Criterion: "+$util.safeText($r.criteriaSummary)+"\nSupersede Reason: "+(($supReason#"") ? $supReason : "—")+"   |   Review Notes: "+(($revNotes#"") ? $revNotes : "—")
 
 Function loadCriteriaLimits()
 	This.criteriaLimitsList:=New collection
