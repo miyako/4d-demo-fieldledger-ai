@@ -1,0 +1,4207 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"windowMinWidth": 1120,
+	"windowMinHeight": 700,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"width": 1280,
+	"height": 800,
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"windowTitle": "FieldLedger — Clearbrook Environmental",
+	"destination": "detailScreen",
+	"formClass": "FL_WorkspaceController",
+	"pages": [
+		{
+			"objects": {
+				"bgCanvas": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1280,
+					"height": 800,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"class": "fl-canvas"
+				},
+				"sidebarBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 212,
+					"height": 800,
+					"sizingX": "fixed",
+					"sizingY": "grow",
+					"class": "fl-sidebar"
+				},
+				"brandLogo": {
+					"type": "picture",
+					"left": 12,
+					"top": 14,
+					"width": 188,
+					"height": 38,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/svg/clearbrook-logo_dark.svg"
+				},
+				"topbarBg": {
+					"type": "rectangle",
+					"left": 212,
+					"top": 0,
+					"width": 1068,
+					"height": 60,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"class": "fl-topbar"
+				},
+				"lblPageTitle": {
+					"type": "input",
+					"left": 232,
+					"top": 14,
+					"width": 520,
+					"height": 32,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"dataSource": "Form.pageTitle",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-title",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"btnPrefs": {
+					"type": "button",
+					"left": 1056,
+					"top": 16,
+					"width": 102,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"text": "Preferences",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-secondary",
+					"method": "ObjectMethods/btnPrefs.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnExportPdfs": {
+					"type": "button",
+					"left": 1166,
+					"top": 16,
+					"width": 98,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"text": "Export PDFs",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-brass",
+					"method": "ObjectMethods/btnExportPdfs.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"lblAppearance": {
+					"type": "input",
+					"left": 760,
+					"top": 20,
+					"width": 286,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"dataSource": "Form.appearanceBadge",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-subtitle",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"statusbarBg": {
+					"type": "rectangle",
+					"left": 212,
+					"top": 768,
+					"width": 1068,
+					"height": 32,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"class": "fl-topbar"
+				},
+				"lblStatus": {
+					"type": "input",
+					"left": 232,
+					"top": 774,
+					"width": 1020,
+					"height": 20,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"dataSource": "Form.statusText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-subtitle",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"refAccent": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1,
+					"height": 1,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-ref-accent"
+				},
+				"refExceed": {
+					"type": "rectangle",
+					"left": 2,
+					"top": 0,
+					"width": 1,
+					"height": 1,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-ref-exceed"
+				},
+				"refWarn": {
+					"type": "rectangle",
+					"left": 4,
+					"top": 0,
+					"width": 1,
+					"height": 1,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-ref-warn"
+				},
+				"navDashboard": {
+					"type": "button",
+					"left": 10,
+					"top": 68,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Dashboard",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-active",
+					"method": "ObjectMethods/navDashboard.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navSchedule": {
+					"type": "button",
+					"left": 10,
+					"top": 102,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Schedule & Plans",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navSchedule.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navSites": {
+					"type": "button",
+					"left": 10,
+					"top": 136,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Sites & Map",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navSites.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navVisits": {
+					"type": "button",
+					"left": 10,
+					"top": 170,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Field Visits",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navVisits.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navSamples": {
+					"type": "button",
+					"left": 10,
+					"top": 204,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Samples & Bottles",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navSamples.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navCustody": {
+					"type": "button",
+					"left": 10,
+					"top": 238,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Chain of Custody",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navCustody.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navLabs": {
+					"type": "button",
+					"left": 10,
+					"top": 272,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Lab Submissions",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navLabs.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navResults": {
+					"type": "button",
+					"left": 10,
+					"top": 306,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Results & Revisions",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navResults.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navCriteria": {
+					"type": "button",
+					"left": 10,
+					"top": 340,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Exceedances & Criteria",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navCriteria.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navReports": {
+					"type": "button",
+					"left": 10,
+					"top": 374,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Reports & Snapshots",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navReports.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navSearch": {
+					"type": "button",
+					"left": 10,
+					"top": 408,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Global Search",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navSearch.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"navAudit": {
+					"type": "button",
+					"left": 10,
+					"top": 442,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "  Audit & Walkthrough",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/navAudit.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnRefreshAll": {
+					"type": "button",
+					"left": 10,
+					"top": 720,
+					"width": 192,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "move",
+					"text": "  Refresh Workspace",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-nav-btn",
+					"method": "ObjectMethods/btnRefreshAll.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p1HeroCard": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 76,
+					"width": 1028,
+					"height": 152,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"class": "fl-card"
+				},
+				"p1HeroImg": {
+					"type": "picture",
+					"left": 244,
+					"top": 88,
+					"width": 236,
+					"height": 128,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/graphics/hero-fieldledger.png"
+				},
+				"p1HeroEyebrow": {
+					"type": "text",
+					"left": 498,
+					"top": 94,
+					"width": 520,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "CLEARBROOK ENVIRONMENTAL · FIELD-TO-LAB PROVENANCE",
+					"class": "fl-section"
+				},
+				"p1HeroHeading": {
+					"type": "text",
+					"left": 498,
+					"top": 116,
+					"width": 620,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Defensible Sampling & Chain of Custody",
+					"class": "fl-title"
+				},
+				"p1HeroBody": {
+					"type": "text",
+					"left": 498,
+					"top": 150,
+					"width": 730,
+					"height": 36,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"text": "Live ORDA workspace linking monitoring sites, GPS field visits, non-recycled sample IDs, sequential custody transfers, holding-time validation, immutable result revisions, and SHA-256 report snapshots.",
+					"class": "fl-subtitle"
+				},
+				"p1BtnGuide": {
+					"type": "button",
+					"left": 498,
+					"top": 190,
+					"width": 158,
+					"height": 28,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Guided Walkthrough",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-primary",
+					"method": "ObjectMethods/p1BtnGuide.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p1BtnRunTests": {
+					"type": "button",
+					"left": 666,
+					"top": 190,
+					"width": 158,
+					"height": 28,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Run Acceptance Tests",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-secondary",
+					"method": "ObjectMethods/p1BtnRunTests.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p1Kpi1Bg": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 244,
+					"width": 245,
+					"height": 92,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-kpi-teal"
+				},
+				"p1Kpi1Lbl": {
+					"type": "text",
+					"left": 248,
+					"top": 256,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "ACTIVE PROJECTS",
+					"class": "fl-section"
+				},
+				"p1Kpi1Val": {
+					"type": "input",
+					"left": 248,
+					"top": 276,
+					"width": 120,
+					"height": 36,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"dataSource": "Form.kpiProjects",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-kpi-num",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"p1Kpi1Sub": {
+					"type": "input",
+					"left": 248,
+					"top": 312,
+					"width": 218,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"dataSource": "Form.kpiSubtitle",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-subtitle",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"p1Kpi2Bg": {
+					"type": "rectangle",
+					"left": 493,
+					"top": 244,
+					"width": 245,
+					"height": 92,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-kpi-teal"
+				},
+				"p1Kpi2Lbl": {
+					"type": "text",
+					"left": 509,
+					"top": 256,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "REGISTERED SAMPLES",
+					"class": "fl-section"
+				},
+				"p1Kpi2Val": {
+					"type": "input",
+					"left": 509,
+					"top": 276,
+					"width": 120,
+					"height": 36,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"dataSource": "Form.kpiSamples",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-kpi-num",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"p1Kpi2Sub": {
+					"type": "text",
+					"left": 509,
+					"top": 312,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Unique tombstone IDs",
+					"class": "fl-subtitle"
+				},
+				"p1Kpi3Bg": {
+					"type": "rectangle",
+					"left": 754,
+					"top": 244,
+					"width": 245,
+					"height": 92,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-kpi-amber"
+				},
+				"p1Kpi3Lbl": {
+					"type": "text",
+					"left": 770,
+					"top": 256,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "HOLDING-TIME REJECTIONS",
+					"class": "fl-section"
+				},
+				"p1Kpi3Val": {
+					"type": "input",
+					"left": 770,
+					"top": 276,
+					"width": 120,
+					"height": 36,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"dataSource": "Form.kpiRejected",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-kpi-amber-num",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"p1Kpi3Sub": {
+					"type": "text",
+					"left": 770,
+					"top": 312,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Auto-blocked on receipt",
+					"class": "fl-subtitle"
+				},
+				"p1Kpi4Bg": {
+					"type": "rectangle",
+					"left": 1015,
+					"top": 244,
+					"width": 245,
+					"height": 92,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"class": "fl-kpi-red"
+				},
+				"p1Kpi4Lbl": {
+					"type": "text",
+					"left": 1031,
+					"top": 256,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "OPEN EXCEEDANCES",
+					"class": "fl-section"
+				},
+				"p1Kpi4Val": {
+					"type": "input",
+					"left": 1031,
+					"top": 276,
+					"width": 120,
+					"height": 36,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"dataSource": "Form.kpiExceedances",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-kpi-red-num",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"p1Kpi4Sub": {
+					"type": "text",
+					"left": 1031,
+					"top": 312,
+					"width": 210,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Derived from criteria",
+					"class": "fl-subtitle"
+				},
+				"p1WorkflowStrip": {
+					"type": "picture",
+					"left": 232,
+					"top": 350,
+					"width": 1028,
+					"height": 66,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/svg/workflow-strip.svg"
+				},
+				"p1ProjLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 430,
+					"width": 400,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "MONITORING PROJECTS",
+					"class": "fl-section"
+				},
+				"p1ProjectsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 450,
+					"width": 520,
+					"height": 296,
+					"sizingX": "fixed",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.projectsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p1cCode",
+							"dataSource": "This.projectCode",
+							"width": 110,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1cCode",
+								"text": "Code"
+							},
+							"footer": {
+								"name": "ftr_p1cCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p1cName",
+							"dataSource": "This.projectName",
+							"width": 220,
+							"minWidth": 150,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1cName",
+								"text": "Project"
+							},
+							"footer": {
+								"name": "ftr_p1cName",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p1cCat",
+							"dataSource": "This.siteCategory",
+							"width": 95,
+							"minWidth": 80,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1cCat",
+								"text": "Category"
+							},
+							"footer": {
+								"name": "ftr_p1cCat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p1cStat",
+							"dataSource": "This.projectStatus",
+							"width": 95,
+							"minWidth": 70,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1cStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p1cStat",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"p1ExcLbl": {
+					"type": "text",
+					"left": 768,
+					"top": 430,
+					"width": 400,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "OPERATIONAL EXCEPTIONS & FLAGS",
+					"class": "fl-section"
+				},
+				"p1ExceptionsLb": {
+					"type": "listbox",
+					"left": 768,
+					"top": 450,
+					"width": 492,
+					"height": 296,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.exceptionsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p1eKind",
+							"dataSource": "This.kind",
+							"width": 96,
+							"minWidth": 80,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1eKind",
+								"text": "Type"
+							},
+							"footer": {
+								"name": "ftr_p1eKind",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p1eCode",
+							"dataSource": "This.code",
+							"width": 122,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1eCode",
+								"text": "Sample"
+							},
+							"footer": {
+								"name": "ftr_p1eCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p1eMsg",
+							"dataSource": "This.message",
+							"width": 274,
+							"minWidth": 160,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p1eMsg",
+								"text": "Detail"
+							},
+							"footer": {
+								"name": "ftr_p1eMsg",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p2PlansLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "SAMPLING PLANS & CALENDAR",
+					"class": "fl-section"
+				},
+				"p2PlansLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 98,
+					"width": 1028,
+					"height": 240,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"listboxType": "collection",
+					"dataSource": "Form.plansList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p2pCode",
+							"dataSource": "This.planCode",
+							"width": 150,
+							"minWidth": 120,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2pCode",
+								"text": "Plan Code"
+							},
+							"footer": {
+								"name": "ftr_p2pCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2pName",
+							"dataSource": "This.planName",
+							"width": 340,
+							"minWidth": 200,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2pName",
+								"text": "Plan Name"
+							},
+							"footer": {
+								"name": "ftr_p2pName",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2pDate",
+							"dataSource": "This.plannedDate",
+							"width": 120,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2pDate",
+								"text": "Planned Date"
+							},
+							"footer": {
+								"name": "ftr_p2pDate",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2pFreq",
+							"dataSource": "This.frequency",
+							"width": 110,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2pFreq",
+								"text": "Frequency"
+							},
+							"footer": {
+								"name": "ftr_p2pFreq",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2pStat",
+							"dataSource": "This.planStatus",
+							"width": 120,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2pStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p2pStat",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedPlan",
+					"method": "ObjectMethods/p2PlansLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p2ItemsLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 356,
+					"width": 420,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "PLANNED LOCATIONS, CONTAINERS & PRESERVATION",
+					"class": "fl-section"
+				},
+				"p2ItemsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 378,
+					"width": 1028,
+					"height": 368,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.planItemsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p2iSite",
+							"dataSource": "This.siteCode",
+							"width": 84,
+							"minWidth": 70,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iSite",
+								"text": "Site"
+							},
+							"footer": {
+								"name": "ftr_p2iSite",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2iKind",
+							"dataSource": "This.sampleKind",
+							"width": 100,
+							"minWidth": 80,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iKind",
+								"text": "Kind"
+							},
+							"footer": {
+								"name": "ftr_p2iKind",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2iMat",
+							"dataSource": "This.matrixType",
+							"width": 110,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iMat",
+								"text": "Matrix"
+							},
+							"footer": {
+								"name": "ftr_p2iMat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2iCont",
+							"dataSource": "This.containerType",
+							"width": 230,
+							"minWidth": 150,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iCont",
+								"text": "Container"
+							},
+							"footer": {
+								"name": "ftr_p2iCont",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2iPres",
+							"dataSource": "This.preservation",
+							"width": 240,
+							"minWidth": 150,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iPres",
+								"text": "Preservation"
+							},
+							"footer": {
+								"name": "ftr_p2iPres",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2iMeth",
+							"dataSource": "This.methods",
+							"width": 170,
+							"minWidth": 120,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iMeth",
+								"text": "Methods"
+							},
+							"footer": {
+								"name": "ftr_p2iMeth",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p2iDone",
+							"dataSource": "This.completed",
+							"width": 80,
+							"minWidth": 60,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p2iDone",
+								"text": "Done"
+							},
+							"footer": {
+								"name": "ftr_p2iDone",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p3MapCard": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 76,
+					"width": 1028,
+					"height": 318,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"class": "fl-card"
+				},
+				"p3MapPic": {
+					"type": "picture",
+					"left": 244,
+					"top": 88,
+					"width": 650,
+					"height": 294,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/svg/alder-creek-map.svg"
+				},
+				"p3DetailLbl": {
+					"type": "text",
+					"left": 910,
+					"top": 94,
+					"width": 320,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "SITE METADATA & ENRICHMENT",
+					"class": "fl-section"
+				},
+				"p3SiteDetail": {
+					"type": "input",
+					"left": 910,
+					"top": 118,
+					"width": 332,
+					"height": 200,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"dataSource": "Form.siteDetailText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"class": "fl-input"
+				},
+				"p3BtnEnrich": {
+					"type": "button",
+					"left": 910,
+					"top": 334,
+					"width": 220,
+					"height": 30,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Enrich Weather & Geocode",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-primary",
+					"method": "ObjectMethods/p3BtnEnrich.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p3SitesLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 408,
+					"width": 300,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "MONITORING SITE REGISTER",
+					"class": "fl-section"
+				},
+				"p3SitesLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 430,
+					"width": 1028,
+					"height": 316,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.sitesList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p3sCode",
+							"dataSource": "This.siteCode",
+							"width": 90,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sCode",
+								"text": "Site Code"
+							},
+							"footer": {
+								"name": "ftr_p3sCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sName",
+							"dataSource": "This.siteName",
+							"width": 220,
+							"minWidth": 150,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sName",
+								"text": "Site Name"
+							},
+							"footer": {
+								"name": "ftr_p3sName",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sProj",
+							"dataSource": "This.projectCode",
+							"width": 110,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sProj",
+								"text": "Project"
+							},
+							"footer": {
+								"name": "ftr_p3sProj",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sMat",
+							"dataSource": "This.matrixDefault",
+							"width": 115,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sMat",
+								"text": "Matrix"
+							},
+							"footer": {
+								"name": "ftr_p3sMat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sCoords",
+							"dataSource": "This.coordsDisplay",
+							"width": 160,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sCoords",
+								"text": "WGS84 Coords"
+							},
+							"footer": {
+								"name": "ftr_p3sCoords",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sElev",
+							"dataSource": "This.elevationM",
+							"width": 80,
+							"minWidth": 65,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sElev",
+								"text": "Elev (m)"
+							},
+							"footer": {
+								"name": "ftr_p3sElev",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sMuni",
+							"dataSource": "This.municipality",
+							"width": 120,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sMuni",
+								"text": "Municipality"
+							},
+							"footer": {
+								"name": "ftr_p3sMuni",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p3sStat",
+							"dataSource": "This.siteStatus",
+							"width": 90,
+							"minWidth": 70,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p3sStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p3sStat",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedSite",
+					"method": "ObjectMethods/p3SitesLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p4Lbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "RECORDED FIELD VISITS",
+					"class": "fl-section"
+				},
+				"p4VisitsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 98,
+					"width": 1028,
+					"height": 340,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.visitsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p4vCode",
+							"dataSource": "This.visitCode",
+							"width": 145,
+							"minWidth": 115,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vCode",
+								"text": "Visit Code"
+							},
+							"footer": {
+								"name": "ftr_p4vCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vProj",
+							"dataSource": "This.projectCode",
+							"width": 105,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vProj",
+								"text": "Project"
+							},
+							"footer": {
+								"name": "ftr_p4vProj",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vSite",
+							"dataSource": "This.siteCode",
+							"width": 80,
+							"minWidth": 65,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vSite",
+								"text": "Site"
+							},
+							"footer": {
+								"name": "ftr_p4vSite",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vDate",
+							"dataSource": "This.visitDate",
+							"width": 100,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vDate",
+								"text": "Date"
+							},
+							"footer": {
+								"name": "ftr_p4vDate",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vSamp",
+							"dataSource": "This.samplerName",
+							"width": 145,
+							"minWidth": 115,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vSamp",
+								"text": "Sampler"
+							},
+							"footer": {
+								"name": "ftr_p4vSamp",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vWx",
+							"dataSource": "This.weatherSummary",
+							"width": 200,
+							"minWidth": 140,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vWx",
+								"text": "Weather"
+							},
+							"footer": {
+								"name": "ftr_p4vWx",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vStat",
+							"dataSource": "This.visitStatus",
+							"width": 95,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p4vStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p4vDev",
+							"dataSource": "This.deviations",
+							"width": 150,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p4vDev",
+								"text": "Deviations"
+							},
+							"footer": {
+								"name": "ftr_p4vDev",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedVisit",
+					"method": "ObjectMethods/p4VisitsLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p4DetailCard": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 454,
+					"width": 1028,
+					"height": 290,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"class": "fl-card"
+				},
+				"p4DetailLbl": {
+					"type": "text",
+					"left": 248,
+					"top": 468,
+					"width": 420,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "move",
+					"text": "FIELD VISIT SHEET · READINGS, WEATHER PROVENANCE & ATTACHMENTS",
+					"class": "fl-section"
+				},
+				"p4BtnWeather": {
+					"type": "button",
+					"left": 1050,
+					"top": 464,
+					"width": 194,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "move",
+					"text": "Fetch Live Weather API",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-primary",
+					"method": "ObjectMethods/p4BtnWeather.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p4VisitDetail": {
+					"type": "input",
+					"left": 248,
+					"top": 498,
+					"width": 680,
+					"height": 228,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"dataSource": "Form.visitDetailText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"class": "fl-input"
+				},
+				"p4CoolerPic": {
+					"type": "picture",
+					"left": 944,
+					"top": 498,
+					"width": 300,
+					"height": 200,
+					"sizingX": "move",
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/graphics/field-cooler.png"
+				}
+			}
+		},
+		{
+			"objects": {
+				"p5Lbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 440,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "SAMPLE REGISTER (UNIQUE, NON-RECYCLABLE IDENTIFIERS)",
+					"class": "fl-section"
+				},
+				"p5SamplesLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 98,
+					"width": 1028,
+					"height": 340,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.samplesList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p5sCode",
+							"dataSource": "This.sampleCode",
+							"width": 130,
+							"minWidth": 105,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sCode",
+								"text": "Sample ID"
+							},
+							"footer": {
+								"name": "ftr_p5sCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sSite",
+							"dataSource": "This.siteCode",
+							"width": 74,
+							"minWidth": 60,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sSite",
+								"text": "Site"
+							},
+							"footer": {
+								"name": "ftr_p5sSite",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sKind",
+							"dataSource": "This.sampleKind",
+							"width": 92,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sKind",
+								"text": "Kind"
+							},
+							"footer": {
+								"name": "ftr_p5sKind",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sMat",
+							"dataSource": "This.matrixType",
+							"width": 105,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sMat",
+								"text": "Matrix"
+							},
+							"footer": {
+								"name": "ftr_p5sMat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sCont",
+							"dataSource": "This.containerType",
+							"width": 210,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sCont",
+								"text": "Container"
+							},
+							"footer": {
+								"name": "ftr_p5sCont",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sSeal",
+							"dataSource": "This.sealNumber",
+							"width": 82,
+							"minWidth": 65,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sSeal",
+								"text": "Seal #"
+							},
+							"footer": {
+								"name": "ftr_p5sSeal",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sCust",
+							"dataSource": "This.custodianName",
+							"width": 145,
+							"minWidth": 110,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sCust",
+								"text": "Custodian"
+							},
+							"footer": {
+								"name": "ftr_p5sCust",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5sStat",
+							"dataSource": "This.lifecycleStatus",
+							"width": 125,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5sStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p5sStat",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedSample",
+					"method": "ObjectMethods/p5SamplesLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p5TestsLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 454,
+					"width": 520,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "move",
+					"text": "REQUESTED ANALYSES · COMPATIBILITY & HOLDING-TIME CHECKS",
+					"class": "fl-section"
+				},
+				"p5TestsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 476,
+					"width": 1028,
+					"height": 270,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"listboxType": "collection",
+					"dataSource": "Form.requestedTestsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p5tAn",
+							"dataSource": "This.analyte",
+							"width": 190,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5tAn",
+								"text": "Analyte"
+							},
+							"footer": {
+								"name": "ftr_p5tAn",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5tMeth",
+							"dataSource": "This.method",
+							"width": 125,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5tMeth",
+								"text": "Method"
+							},
+							"footer": {
+								"name": "ftr_p5tMeth",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5tStat",
+							"dataSource": "This.status",
+							"width": 105,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5tStat",
+								"text": "Test Status"
+							},
+							"footer": {
+								"name": "ftr_p5tStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5tComp",
+							"dataSource": "This.compatibility",
+							"width": 150,
+							"minWidth": 110,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5tComp",
+								"text": "Compatibility"
+							},
+							"footer": {
+								"name": "ftr_p5tComp",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5tDead",
+							"dataSource": "This.deadline",
+							"width": 165,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5tDead",
+								"text": "Holding Deadline"
+							},
+							"footer": {
+								"name": "ftr_p5tDead",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p5tReas",
+							"dataSource": "This.reason",
+							"width": 285,
+							"minWidth": 150,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p5tReas",
+								"text": "Rejection / Notes"
+							},
+							"footer": {
+								"name": "ftr_p5tReas",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p6LeftLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 280,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "SAMPLES",
+					"class": "fl-section"
+				},
+				"p6SamplesLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 98,
+					"width": 310,
+					"height": 648,
+					"sizingX": "fixed",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.custodySamplesList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p6sCode",
+							"dataSource": "This.sampleCode",
+							"width": 130,
+							"minWidth": 105,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6sCode",
+								"text": "Sample ID"
+							},
+							"footer": {
+								"name": "ftr_p6sCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6sStat",
+							"dataSource": "This.lifecycleStatus",
+							"width": 115,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6sStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p6sStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6sKind",
+							"dataSource": "This.sampleKind",
+							"width": 65,
+							"minWidth": 55,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6sKind",
+								"text": "Kind"
+							},
+							"footer": {
+								"name": "ftr_p6sKind",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedCustodySample",
+					"method": "ObjectMethods/p6SamplesLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p6InfoCard": {
+					"type": "rectangle",
+					"left": 558,
+					"top": 76,
+					"width": 702,
+					"height": 160,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"class": "fl-card"
+				},
+				"p6CustPic": {
+					"type": "picture",
+					"left": 570,
+					"top": 88,
+					"width": 206,
+					"height": 136,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/graphics/lab-custody.png"
+				},
+				"p6InfoLbl": {
+					"type": "text",
+					"left": 792,
+					"top": 94,
+					"width": 420,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "IMMUTABLE CUSTODY TIMELINE",
+					"class": "fl-section"
+				},
+				"p6CustDetail": {
+					"type": "input",
+					"left": 792,
+					"top": 118,
+					"width": 452,
+					"height": 62,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"dataSource": "Form.custodyDetailText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"class": "fl-input"
+				},
+				"p6BtnPdf": {
+					"type": "button",
+					"left": 792,
+					"top": 190,
+					"width": 180,
+					"height": 28,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Export Manifest PDF",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-brass",
+					"method": "ObjectMethods/p6BtnPdf.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p6EventsLb": {
+					"type": "listbox",
+					"left": 558,
+					"top": 252,
+					"width": 702,
+					"height": 494,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.custodyEventsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p6eSeq",
+							"dataSource": "This.seq",
+							"width": 36,
+							"minWidth": 32,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "center",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eSeq",
+								"text": "#"
+							},
+							"footer": {
+								"name": "ftr_p6eSeq",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6eKind",
+							"dataSource": "This.eventKind",
+							"width": 96,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eKind",
+								"text": "Event"
+							},
+							"footer": {
+								"name": "ftr_p6eKind",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6eTs",
+							"dataSource": "This.timestamp",
+							"width": 150,
+							"minWidth": 125,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eTs",
+								"text": "Timestamp (UTC)"
+							},
+							"footer": {
+								"name": "ftr_p6eTs",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6eFrom",
+							"dataSource": "This.fromName",
+							"width": 115,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eFrom",
+								"text": "From"
+							},
+							"footer": {
+								"name": "ftr_p6eFrom",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6eTo",
+							"dataSource": "This.toName",
+							"width": 115,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eTo",
+								"text": "To"
+							},
+							"footer": {
+								"name": "ftr_p6eTo",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6eTemp",
+							"dataSource": "This.temp",
+							"width": 56,
+							"minWidth": 48,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eTemp",
+								"text": "Temp"
+							},
+							"footer": {
+								"name": "ftr_p6eTemp",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p6eDet",
+							"dataSource": "This.detail",
+							"width": 134,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p6eDet",
+								"text": "Exception / Seal Detail"
+							},
+							"footer": {
+								"name": "ftr_p6eDet",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p7Lbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "LABORATORY SUBMISSION MANIFESTS",
+					"class": "fl-section"
+				},
+				"p7ManLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 98,
+					"width": 1028,
+					"height": 240,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"listboxType": "collection",
+					"dataSource": "Form.manifestsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p7mCode",
+							"dataSource": "This.manifestCode",
+							"width": 160,
+							"minWidth": 125,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7mCode",
+								"text": "Manifest Code"
+							},
+							"footer": {
+								"name": "ftr_p7mCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7mProj",
+							"dataSource": "This.projectCode",
+							"width": 110,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7mProj",
+								"text": "Project"
+							},
+							"footer": {
+								"name": "ftr_p7mProj",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7mLab",
+							"dataSource": "This.labName",
+							"width": 260,
+							"minWidth": 160,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7mLab",
+								"text": "Laboratory"
+							},
+							"footer": {
+								"name": "ftr_p7mLab",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7mSub",
+							"dataSource": "This.submittedAt",
+							"width": 155,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7mSub",
+								"text": "Submitted"
+							},
+							"footer": {
+								"name": "ftr_p7mSub",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7mRec",
+							"dataSource": "This.receivedAt",
+							"width": 155,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7mRec",
+								"text": "Received"
+							},
+							"footer": {
+								"name": "ftr_p7mRec",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7mStat",
+							"dataSource": "This.manifestStatus",
+							"width": 130,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7mStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p7mStat",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedManifest",
+					"method": "ObjectMethods/p7ManLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p7ItemsLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 356,
+					"width": 420,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "RECEIPT EVALUATION & HOLDING-TIME CHECKS",
+					"class": "fl-section"
+				},
+				"p7ItemsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 378,
+					"width": 1028,
+					"height": 368,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.manifestItemsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p7iCode",
+							"dataSource": "This.sampleCode",
+							"width": 150,
+							"minWidth": 120,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7iCode",
+								"text": "Sample ID"
+							},
+							"footer": {
+								"name": "ftr_p7iCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7iStat",
+							"dataSource": "This.receiptStatus",
+							"width": 150,
+							"minWidth": 110,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7iStat",
+								"text": "Receipt Status"
+							},
+							"footer": {
+								"name": "ftr_p7iStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7iHold",
+							"dataSource": "This.holdingCheck",
+							"width": 130,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7iHold",
+								"text": "Holding Time"
+							},
+							"footer": {
+								"name": "ftr_p7iHold",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7iEval",
+							"dataSource": "This.evaluatedAt",
+							"width": 170,
+							"minWidth": 135,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7iEval",
+								"text": "Evaluated At"
+							},
+							"footer": {
+								"name": "ftr_p7iEval",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p7iNotes",
+							"dataSource": "This.notes",
+							"width": 420,
+							"minWidth": 200,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p7iNotes",
+								"text": "Receipt Notes"
+							},
+							"footer": {
+								"name": "ftr_p7iNotes",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p8Lbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 480,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "ANALYTICAL RESULTS · IMMUTABLE ORIGINALS & SUPERSEDING REVISIONS",
+					"class": "fl-section"
+				},
+				"p8BtnImmut": {
+					"type": "button",
+					"left": 1050,
+					"top": 72,
+					"width": 210,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"text": "Test Immutability Guard",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-secondary",
+					"method": "ObjectMethods/p8BtnImmut.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p8ResLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 102,
+					"width": 1028,
+					"height": 460,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.resultsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p8rCode",
+							"dataSource": "This.resultCode",
+							"width": 130,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rCode",
+								"text": "Result Code"
+							},
+							"footer": {
+								"name": "ftr_p8rCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rSamp",
+							"dataSource": "This.sampleCode",
+							"width": 118,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rSamp",
+								"text": "Sample"
+							},
+							"footer": {
+								"name": "ftr_p8rSamp",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rAn",
+							"dataSource": "This.analyteName",
+							"width": 150,
+							"minWidth": 110,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rAn",
+								"text": "Analyte"
+							},
+							"footer": {
+								"name": "ftr_p8rAn",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rVal",
+							"dataSource": "This.displayValue",
+							"width": 110,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rVal",
+								"text": "Value"
+							},
+							"footer": {
+								"name": "ftr_p8rVal",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rLim",
+							"dataSource": "This.criteriaSummary",
+							"width": 110,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rLim",
+								"text": "Criterion"
+							},
+							"footer": {
+								"name": "ftr_p8rLim",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rExc",
+							"dataSource": "This.exceedanceStatus",
+							"width": 105,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rExc",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p8rExc",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rRev",
+							"dataSource": "This.revisionLabel",
+							"width": 140,
+							"minWidth": 110,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rRev",
+								"text": "Revision"
+							},
+							"footer": {
+								"name": "ftr_p8rRev",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p8rRw",
+							"dataSource": "This.reviewStatus",
+							"width": 95,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p8rRw",
+								"text": "Review"
+							},
+							"footer": {
+								"name": "ftr_p8rRw",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedResult",
+					"method": "ObjectMethods/p8ResLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p8DetailCard": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 578,
+					"width": 1028,
+					"height": 168,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"class": "fl-card"
+				},
+				"p8DetailLbl": {
+					"type": "text",
+					"left": 248,
+					"top": 592,
+					"width": 400,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "move",
+					"text": "RESULT PROVENANCE & REVISION LINEAGE",
+					"class": "fl-section"
+				},
+				"p8Detail": {
+					"type": "input",
+					"left": 248,
+					"top": 616,
+					"width": 996,
+					"height": 114,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"dataSource": "Form.resultDetailText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"class": "fl-input"
+				}
+			}
+		},
+		{
+			"objects": {
+				"p9SetLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "VERSIONED CRITERIA SETS",
+					"class": "fl-section"
+				},
+				"p9SetsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 98,
+					"width": 500,
+					"height": 260,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"listboxType": "collection",
+					"dataSource": "Form.criteriaSetsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p9cCode",
+							"dataSource": "This.criteriaCode",
+							"width": 135,
+							"minWidth": 105,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9cCode",
+								"text": "Code"
+							},
+							"footer": {
+								"name": "ftr_p9cCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9cName",
+							"dataSource": "This.criteriaName",
+							"width": 215,
+							"minWidth": 140,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9cName",
+								"text": "Name"
+							},
+							"footer": {
+								"name": "ftr_p9cName",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9cVer",
+							"dataSource": "This.versionNumber",
+							"width": 45,
+							"minWidth": 40,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "center",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9cVer",
+								"text": "Ver"
+							},
+							"footer": {
+								"name": "ftr_p9cVer",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9cStat",
+							"dataSource": "This.criteriaStatus",
+							"width": 95,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9cStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p9cStat",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedCriteriaSet",
+					"method": "ObjectMethods/p9SetsLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p9LimLbl": {
+					"type": "text",
+					"left": 748,
+					"top": 76,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "CRITERIA LIMITS",
+					"class": "fl-section"
+				},
+				"p9LimLb": {
+					"type": "listbox",
+					"left": 748,
+					"top": 98,
+					"width": 512,
+					"height": 260,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"listboxType": "collection",
+					"dataSource": "Form.criteriaLimitsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p9lAn",
+							"dataSource": "This.analyte",
+							"width": 170,
+							"minWidth": 120,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9lAn",
+								"text": "Analyte"
+							},
+							"footer": {
+								"name": "ftr_p9lAn",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9lMat",
+							"dataSource": "This.matrix",
+							"width": 110,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9lMat",
+								"text": "Matrix"
+							},
+							"footer": {
+								"name": "ftr_p9lMat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9lRule",
+							"dataSource": "This.rule",
+							"width": 130,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9lRule",
+								"text": "Threshold"
+							},
+							"footer": {
+								"name": "ftr_p9lRule",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9lSev",
+							"dataSource": "This.severity",
+							"width": 95,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9lSev",
+								"text": "Severity"
+							},
+							"footer": {
+								"name": "ftr_p9lSev",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"p9ExcLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 376,
+					"width": 500,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "DERIVED EXCEEDANCES & FLAGGED RESULTS (UNDERLYING VALUES UNALTERED)",
+					"class": "fl-section"
+				},
+				"p9ExcLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 398,
+					"width": 1028,
+					"height": 348,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.exceedancesList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p9eSamp",
+							"dataSource": "This.sampleCode",
+							"width": 150,
+							"minWidth": 115,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9eSamp",
+								"text": "Sample ID"
+							},
+							"footer": {
+								"name": "ftr_p9eSamp",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9eAn",
+							"dataSource": "This.analyte",
+							"width": 220,
+							"minWidth": 140,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9eAn",
+								"text": "Analyte"
+							},
+							"footer": {
+								"name": "ftr_p9eAn",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9eVal",
+							"dataSource": "This.value",
+							"width": 145,
+							"minWidth": 105,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9eVal",
+								"text": "Measured Value"
+							},
+							"footer": {
+								"name": "ftr_p9eVal",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9eLim",
+							"dataSource": "This.limit",
+							"width": 155,
+							"minWidth": 115,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9eLim",
+								"text": "Applicable Limit"
+							},
+							"footer": {
+								"name": "ftr_p9eLim",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9eStat",
+							"dataSource": "This.status",
+							"width": 140,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9eStat",
+								"text": "Derived Status"
+							},
+							"footer": {
+								"name": "ftr_p9eStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p9eRev",
+							"dataSource": "This.review",
+							"width": 140,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p9eRev",
+								"text": "Review Status"
+							},
+							"footer": {
+								"name": "ftr_p9eRev",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p10Lbl": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "CONTROLLED REPORTS",
+					"class": "fl-section"
+				},
+				"p10BtnVerify": {
+					"type": "button",
+					"left": 642,
+					"top": 72,
+					"width": 155,
+					"height": 26,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Verify SHA-256 Hash",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-primary",
+					"method": "ObjectMethods/p10BtnVerify.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p10BtnPdf": {
+					"type": "button",
+					"left": 807,
+					"top": 72,
+					"width": 155,
+					"height": 26,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "Export Report PDF",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-brass",
+					"method": "ObjectMethods/p10BtnPdf.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p10ReportsLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 102,
+					"width": 730,
+					"height": 190,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"listboxType": "collection",
+					"dataSource": "Form.reportsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p10rCode",
+							"dataSource": "This.reportCode",
+							"width": 155,
+							"minWidth": 120,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10rCode",
+								"text": "Report Code"
+							},
+							"footer": {
+								"name": "ftr_p10rCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10rTitle",
+							"dataSource": "This.reportTitle",
+							"width": 295,
+							"minWidth": 180,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10rTitle",
+								"text": "Title"
+							},
+							"footer": {
+								"name": "ftr_p10rTitle",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10rCrit",
+							"dataSource": "This.criteriaLabel",
+							"width": 140,
+							"minWidth": 110,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10rCrit",
+								"text": "Criteria"
+							},
+							"footer": {
+								"name": "ftr_p10rCrit",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10rStat",
+							"dataSource": "This.reportStatus",
+							"width": 95,
+							"minWidth": 75,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10rStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p10rStat",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedReport",
+					"method": "ObjectMethods/p10ReportsLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p10CoverCard": {
+					"type": "rectangle",
+					"left": 980,
+					"top": 76,
+					"width": 280,
+					"height": 268,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"class": "fl-card"
+				},
+				"p10CoverPic": {
+					"type": "picture",
+					"left": 994,
+					"top": 88,
+					"width": 160,
+					"height": 240,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"pictureFormat": "scaled",
+					"picture": "/RESOURCES/graphics/brochure-cover.png"
+				},
+				"p10CoverLbl": {
+					"type": "text",
+					"left": 1164,
+					"top": 100,
+					"width": 90,
+					"height": 80,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"text": "Frozen\nSnapshot\nArchive\nPDF",
+					"class": "fl-section"
+				},
+				"p10Integrity": {
+					"type": "input",
+					"left": 232,
+					"top": 304,
+					"width": 730,
+					"height": 40,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"dataSource": "Form.snapshotIntegrityText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-input"
+				},
+				"p10SnapLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 358,
+					"width": 560,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "IMMUTABLE SNAPSHOT ROWS (FROZEN AT ISSUANCE — UNAFFECTED BY CRITERIA REVISIONS)",
+					"class": "fl-section"
+				},
+				"p10SnapLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 380,
+					"width": 1028,
+					"height": 366,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.snapshotItemsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p10sSamp",
+							"dataSource": "This.sampleCode",
+							"width": 125,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sSamp",
+								"text": "Sample ID"
+							},
+							"footer": {
+								"name": "ftr_p10sSamp",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10sAn",
+							"dataSource": "This.analyte",
+							"width": 75,
+							"minWidth": 60,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sAn",
+								"text": "Analyte"
+							},
+							"footer": {
+								"name": "ftr_p10sAn",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10sMeth",
+							"dataSource": "This.method",
+							"width": 115,
+							"minWidth": 90,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sMeth",
+								"text": "Method"
+							},
+							"footer": {
+								"name": "ftr_p10sMeth",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10sRes",
+							"dataSource": "This.result",
+							"width": 110,
+							"minWidth": 85,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "right",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sRes",
+								"text": "Result"
+							},
+							"footer": {
+								"name": "ftr_p10sRes",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10sLim",
+							"dataSource": "This.limit",
+							"width": 125,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sLim",
+								"text": "Frozen Limit"
+							},
+							"footer": {
+								"name": "ftr_p10sLim",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10sStat",
+							"dataSource": "This.status",
+							"width": 105,
+							"minWidth": 80,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p10sStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p10sProv",
+							"dataSource": "This.provenance",
+							"width": 365,
+							"minWidth": 180,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p10sProv",
+								"text": "Provenance"
+							},
+							"footer": {
+								"name": "ftr_p10sProv",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p11SearchCard": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 76,
+					"width": 1028,
+					"height": 92,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"class": "fl-card"
+				},
+				"p11Lbl": {
+					"type": "text",
+					"left": 248,
+					"top": 88,
+					"width": 420,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "GLOBAL PERSISTED ORDA SEARCH & FACETED EXPLORATION",
+					"class": "fl-section"
+				},
+				"p11Query": {
+					"type": "input",
+					"left": 248,
+					"top": 110,
+					"width": 460,
+					"height": 26,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"dataSource": "Form.searchQuery",
+					"enterable": true,
+					"focusable": true,
+					"hideFocusRing": false,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-input"
+				},
+				"p11Scope": {
+					"type": "dropdown",
+					"left": 722,
+					"top": 110,
+					"width": 160,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"dataSource": "Form.searchScope",
+					"dataSourceTypeHint": "object"
+				},
+				"p11BtnSearch": {
+					"type": "button",
+					"left": 896,
+					"top": 110,
+					"width": 120,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"text": "Search",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-primary",
+					"method": "ObjectMethods/p11BtnSearch.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p11Summary": {
+					"type": "input",
+					"left": 248,
+					"top": 140,
+					"width": 996,
+					"height": 20,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"dataSource": "Form.searchSummaryText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"class": "fl-subtitle",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"p11SavedLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 184,
+					"width": 280,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "SAVED SEARCHES",
+					"class": "fl-section"
+				},
+				"p11SavedLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 206,
+					"width": 290,
+					"height": 540,
+					"sizingX": "fixed",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.savedSearchesList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p11svName",
+							"dataSource": "This.searchName",
+							"width": 190,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11svName",
+								"text": "Name"
+							},
+							"footer": {
+								"name": "ftr_p11svName",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p11svScope",
+							"dataSource": "This.entityScope",
+							"width": 90,
+							"minWidth": 70,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11svScope",
+								"text": "Scope"
+							},
+							"footer": {
+								"name": "ftr_p11svScope",
+								"truncateMode": "none"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedSavedSearch",
+					"method": "ObjectMethods/p11SavedLb.4dm",
+					"events": [
+						"onSelectionChange",
+						"onClick"
+					]
+				},
+				"p11HitsLbl": {
+					"type": "text",
+					"left": 538,
+					"top": 184,
+					"width": 280,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "SEARCH HITS",
+					"class": "fl-section"
+				},
+				"p11HitsLb": {
+					"type": "listbox",
+					"left": 538,
+					"top": 206,
+					"width": 722,
+					"height": 540,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.searchHits",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p11hType",
+							"dataSource": "This.entityType",
+							"width": 90,
+							"minWidth": 70,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11hType",
+								"text": "Entity"
+							},
+							"footer": {
+								"name": "ftr_p11hType",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p11hCode",
+							"dataSource": "This.code",
+							"width": 135,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11hCode",
+								"text": "Code"
+							},
+							"footer": {
+								"name": "ftr_p11hCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p11hTitle",
+							"dataSource": "This.title",
+							"width": 200,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11hTitle",
+								"text": "Title"
+							},
+							"footer": {
+								"name": "ftr_p11hTitle",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p11hStat",
+							"dataSource": "This.status",
+							"width": 105,
+							"minWidth": 80,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11hStat",
+								"text": "Status"
+							},
+							"footer": {
+								"name": "ftr_p11hStat",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p11hDet",
+							"dataSource": "This.detail",
+							"width": 192,
+							"minWidth": 120,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p11hDet",
+								"text": "Detail"
+							},
+							"footer": {
+								"name": "ftr_p11hDet",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"p12GuideCard": {
+					"type": "rectangle",
+					"left": 232,
+					"top": 76,
+					"width": 1028,
+					"height": 248,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"class": "fl-card"
+				},
+				"p12GuideLbl": {
+					"type": "text",
+					"left": 248,
+					"top": 90,
+					"width": 520,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "GUIDED END-TO-END ACCEPTANCE WALKTHROUGH",
+					"class": "fl-section"
+				},
+				"p12BtnTests": {
+					"type": "button",
+					"left": 1050,
+					"top": 86,
+					"width": 194,
+					"height": 26,
+					"sizingX": "move",
+					"sizingY": "fixed",
+					"text": "Run Acceptance Suite",
+					"style": "flat",
+					"focusable": false,
+					"class": "fl-btn-primary",
+					"method": "ObjectMethods/p12BtnTests.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"p12GuideText": {
+					"type": "input",
+					"left": 248,
+					"top": 118,
+					"width": 996,
+					"height": 192,
+					"sizingX": "grow",
+					"sizingY": "fixed",
+					"dataSource": "Form.walkthroughText",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"class": "fl-input"
+				},
+				"p12AuditLbl": {
+					"type": "text",
+					"left": 232,
+					"top": 342,
+					"width": 360,
+					"height": 18,
+					"sizingX": "fixed",
+					"sizingY": "fixed",
+					"text": "APPEND-ONLY AUDIT LOG",
+					"class": "fl-section"
+				},
+				"p12AuditLb": {
+					"type": "listbox",
+					"left": 232,
+					"top": 364,
+					"width": 1028,
+					"height": 382,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"listboxType": "collection",
+					"dataSource": "Form.auditLogsList",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"headerHeight": "26px",
+					"verticalAlign": "middle",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"horizontalLineStroke": "automatic",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"class": "fl-list",
+					"columns": [
+						{
+							"name": "p12aTs",
+							"dataSource": "This.auditTimestamp",
+							"width": 155,
+							"minWidth": 130,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p12aTs",
+								"text": "Timestamp (UTC)"
+							},
+							"footer": {
+								"name": "ftr_p12aTs",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p12aAct",
+							"dataSource": "This.actionName",
+							"width": 155,
+							"minWidth": 115,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p12aAct",
+								"text": "Action"
+							},
+							"footer": {
+								"name": "ftr_p12aAct",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p12aCode",
+							"dataSource": "This.entityCode",
+							"width": 130,
+							"minWidth": 100,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p12aCode",
+								"text": "Entity"
+							},
+							"footer": {
+								"name": "ftr_p12aCode",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p12aBy",
+							"dataSource": "This.actorName",
+							"width": 130,
+							"minWidth": 95,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p12aBy",
+								"text": "Actor"
+							},
+							"footer": {
+								"name": "ftr_p12aBy",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p12aSev",
+							"dataSource": "This.severity",
+							"width": 80,
+							"minWidth": 65,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p12aSev",
+								"text": "Severity"
+							},
+							"footer": {
+								"name": "ftr_p12aSev",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "p12aDet",
+							"dataSource": "This.details",
+							"width": 370,
+							"minWidth": 180,
+							"resizable": true,
+							"enterable": false,
+							"truncateMode": "none",
+							"textAlign": "left",
+							"verticalAlign": "middle",
+							"header": {
+								"name": "hdr_p12aDet",
+								"text": "Details"
+							},
+							"footer": {
+								"name": "ftr_p12aDet",
+								"truncateMode": "none"
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

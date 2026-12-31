@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 66" width="760" height="66">
+  <rect x="0" y="0" width="760" height="66" rx="8" fill="#163238"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle">
+    <rect x="14" y="14" width="90" height="38" rx="6" fill="#0E6E6B"/><text x="59" y="31" font-size="10" font-weight="700" fill="#FFFFFF">1. PLAN</text><text x="59" y="43" font-size="8.5" fill="#CBE7E5">Sites &amp; Methods</text>
+    <path d="M108 33 L118 33" stroke="#DFB05A" stroke-width="2"/>
+    <rect x="122" y="14" width="90" height="38" rx="6" fill="#0E6E6B"/><text x="167" y="31" font-size="10" font-weight="700" fill="#FFFFFF">2. VISIT</text><text x="167" y="43" font-size="8.5" fill="#CBE7E5">GPS &amp; Weather</text>
+    <path d="M216 33 L226 33" stroke="#DFB05A" stroke-width="2"/>
+    <rect x="230" y="14" width="90" height="38" rx="6" fill="#0E6E6B"/><text x="275" y="31" font-size="10" font-weight="700" fill="#FFFFFF">3. SAMPLE</text><text x="275" y="43" font-size="8.5" fill="#CBE7E5">Unique IDs</text>
+    <path d="M324 33 L334 33" stroke="#DFB05A" stroke-width="2"/>
+    <rect x="338" y="14" width="90" height="38" rx="6" fill="#1C5A6B"/><text x="383" y="31" font-size="10" font-weight="700" fill="#FFFFFF">4. CUSTODY</text><text x="383" y="43" font-size="8.5" fill="#CBE7E5">Seals &amp; Transfers</text>
+    <path d="M432 33 L442 33" stroke="#DFB05A" stroke-width="2"/>
+    <rect x="446" y="14" width="90" height="38" rx="6" fill="#1C5A6B"/><text x="491" y="31" font-size="10" font-weight="700" fill="#FFFFFF">5. LAB</text><text x="491" y="43" font-size="8.5" fill="#CBE7E5">Holding Checks</text>
+    <path d="M540 33 L550 33" stroke="#DFB05A" stroke-width="2"/>
+    <rect x="554" y="14" width="90" height="38" rx="6" fill="#8C621B"/><text x="599" y="31" font-size="10" font-weight="700" fill="#FFFFFF">6. REVIEW</text><text x="599" y="43" font-size="8.5" fill="#F9ECD2">Criteria &amp; QA</text>
+    <path d="M648 33 L658 33" stroke="#DFB05A" stroke-width="2"/>
+    <rect x="662" y="14" width="84" height="38" rx="6" fill="#B8862D"/><text x="704" y="31" font-size="10" font-weight="700" fill="#FFFFFF">7. SNAPSHOT</text><text x="704" y="43" font-size="8.5" fill="#FFF8EA">SHA-256 PDF</text>
+  </g>
+</svg>

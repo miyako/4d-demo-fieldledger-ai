@@ -1,0 +1,80 @@
+{
+	"bars": [
+		{
+			"id": 1,
+			"name": "FieldLedger",
+			"items": [
+				{ "link": 32001 },
+				{ "link": 32002 },
+				{ "link": 32010 },
+				{ "link": 32011 },
+				{ "link": 32003 }
+			]
+		}
+	],
+	"menus": [
+		{
+			"link": 32001,
+			"title": ":xliff:CommonMenuFile",
+			"items": [
+				{ "title": "Open Workspace", "shortcutAccel": true, "shortcutKey": "0", "method": "fl_start" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": "Export Sample PDFs...", "method": "fl_menu_export_pdfs" },
+				{ "title": "Preferences...", "shortcutAccel": true, "shortcutKey": ",", "method": "fl_menu_preferences" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": ":xliff:CommonMenuItemQuit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+			]
+		},
+		{
+			"link": 32002,
+			"title": ":xliff:CommonMenuEdit",
+			"items": [
+				{ "title": ":xliff:CommonMenuItemUndo", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": ":xliff:CommonMenuItemCut", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
+				{ "title": ":xliff:CommonMenuItemCopy", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
+				{ "title": ":xliff:CommonMenuItemPaste", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
+				{ "title": ":xliff:CommonMenuItemClear", "action": "clear" },
+				{ "title": ":xliff:CommonMenuItemSelectAll", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": ":xliff:CommonMenuItemShowClipboard", "action": "showClipboard" }
+			]
+		},
+		{
+			"link": 32010,
+			"title": "Navigate",
+			"items": [
+				{ "title": "Dashboard", "shortcutAccel": true, "shortcutKey": "1", "method": "fl_nav_dashboard" },
+				{ "title": "Schedule & Plans", "shortcutAccel": true, "shortcutKey": "2", "method": "fl_nav_schedule" },
+				{ "title": "Sites & Map", "shortcutAccel": true, "shortcutKey": "3", "method": "fl_nav_sites" },
+				{ "title": "Field Visits", "shortcutAccel": true, "shortcutKey": "4", "method": "fl_nav_visits" },
+				{ "title": "Samples & Containers", "shortcutAccel": true, "shortcutKey": "5", "method": "fl_nav_samples" },
+				{ "title": "Chain of Custody", "shortcutAccel": true, "shortcutKey": "6", "method": "fl_nav_custody" },
+				{ "title": "Lab Submissions", "shortcutAccel": true, "shortcutKey": "7", "method": "fl_nav_labs" },
+				{ "title": "Results & Revisions", "shortcutAccel": true, "shortcutKey": "8", "method": "fl_nav_results" },
+				{ "title": "Exceedances & Criteria", "shortcutAccel": true, "shortcutKey": "9", "method": "fl_nav_criteria" },
+				{ "title": "Reports & Snapshots", "method": "fl_nav_reports" },
+				{ "title": "Global Search", "shortcutAccel": true, "shortcutKey": "F", "method": "fl_nav_search" },
+				{ "title": "Audit Log & Guide", "method": "fl_nav_audit" }
+			]
+		},
+		{
+			"link": 32011,
+			"title": "Tools",
+			"items": [
+				{ "title": "Seed Demo Data", "method": "fl_menu_seed" },
+				{ "title": "Refresh Weather & Site Data", "method": "fl_menu_refresh_api" },
+				{ "title": "Run Acceptance Tests", "method": "fl_menu_run_tests" },
+				{ "title": "(-", "isSeparator": true },
+				{ "title": "Guided Walkthrough", "method": "fl_menu_guide" }
+			]
+		},
+		{
+			"link": 32003,
+			"title": ":xliff:CommonMenuMode",
+			"items": [
+				{ "title": ":xliff:CommonMenuItemDesign", "action": "design" }
+			]
+		}
+	]
+}

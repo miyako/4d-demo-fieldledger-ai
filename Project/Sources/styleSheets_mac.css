@@ -1,0 +1,9 @@
+/* macOS Platform Adjustments — FieldLedger */
+@media (form-theme: liquid-glass) {
+	.fl-btn-primary, button.fl-btn-primary {
+		fontSize: 12px;
+	}
+	.fl-btn-secondary, button.fl-btn-secondary {
+		fontSize: 12px;
+	}
+}

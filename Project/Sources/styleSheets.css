@@ -1,0 +1,342 @@
+/* Clearbrook Environmental — FieldLedger Design Tokens & Adaptive Styles */
+
+@media (prefers-color-scheme: light) {
+	.fl-canvas {
+		fill: #F4F1EA;
+		stroke: transparent;
+		borderStyle: none;
+	}
+	.fl-sidebar {
+		fill: #163238;
+		stroke: transparent;
+		borderStyle: none;
+	}
+	.fl-card {
+		fill: #FFFFFF;
+		stroke: #D7D1C4;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-topbar {
+		fill: #FAF8F4;
+		stroke: #DED8CB;
+		borderStyle: solid;
+	}
+	.fl-kpi-teal {
+		fill: #E6F3F2;
+		stroke: #A9D4D1;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-kpi-amber {
+		fill: #FBF3E2;
+		stroke: #E4CA94;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-kpi-red {
+		fill: #FAEBEE;
+		stroke: #E2B3AC;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-title, text.fl-title {
+		stroke: #163238;
+		fontSize: 20px;
+		fontWeight: bold;
+	}
+	.fl-subtitle, text.fl-subtitle {
+		stroke: #4E676B;
+		fontSize: 12px;
+	}
+	.fl-section, text.fl-section {
+		stroke: #0E6E6B;
+		fontSize: 11px;
+		fontWeight: bold;
+	}
+	.fl-label, text.fl-label {
+		stroke: #3A5054;
+		fontSize: 12px;
+	}
+	.fl-value, text.fl-value {
+		stroke: #163238;
+		fontSize: 13px;
+		fontWeight: bold;
+	}
+	.fl-kpi-num, text.fl-kpi-num {
+		stroke: #163238;
+		fontSize: 26px;
+		fontWeight: bold;
+	}
+	.fl-kpi-red-num, text.fl-kpi-red-num {
+		stroke: #B83A2D;
+		fontSize: 26px;
+		fontWeight: bold;
+	}
+	.fl-kpi-amber-num, text.fl-kpi-amber-num {
+		stroke: #9C6413;
+		fontSize: 26px;
+		fontWeight: bold;
+	}
+	.fl-nav-btn, button.fl-nav-btn {
+		fill: transparent;
+		stroke: #E4ECEB;
+		borderStyle: none;
+		textAlign: left;
+		fontSize: 12px;
+	}
+	.fl-nav-active, button.fl-nav-active {
+		fill: #0E6E6B;
+		stroke: #FFFFFF;
+		borderStyle: none;
+		borderRadius: 6;
+		textAlign: left;
+		fontSize: 12px;
+		fontWeight: bold;
+	}
+	.fl-btn-primary, button.fl-btn-primary {
+		fill: #0E6E6B;
+		stroke: #FFFFFF;
+		borderStyle: none;
+		borderRadius: 6;
+		textAlign: center;
+		fontSize: 12px;
+		fontWeight: bold;
+	}
+	.fl-btn-secondary, button.fl-btn-secondary {
+		fill: #EAE5D9;
+		stroke: #163238;
+		borderStyle: solid;
+		borderRadius: 6;
+		textAlign: center;
+		fontSize: 12px;
+	}
+	.fl-btn-brass, button.fl-btn-brass {
+		fill: #B8862D;
+		stroke: #FFFFFF;
+		borderStyle: none;
+		borderRadius: 6;
+		textAlign: center;
+		fontSize: 12px;
+		fontWeight: bold;
+	}
+	.fl-list, listbox.fl-list {
+		fill: #FFFFFF;
+		alternateFill: automaticAlternate;
+		stroke: #163238;
+		verticalAlign: middle;
+		fontSize: 12px;
+	}
+	.fl-input, input.fl-input {
+		fill: #FFFFFF;
+		stroke: #163238;
+		borderStyle: solid;
+		borderRadius: 4;
+		fontSize: 12px;
+	}
+	.fl-ref-accent {
+		fill: #0E6E6B;
+		visibility: hidden;
+	}
+	.fl-ref-exceed {
+		fill: #FAEBEE;
+		visibility: hidden;
+	}
+	.fl-ref-warn {
+		fill: #FBF3E2;
+		visibility: hidden;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.fl-canvas {
+		fill: #132024;
+		stroke: transparent;
+		borderStyle: none;
+	}
+	.fl-sidebar {
+		fill: #0B1518;
+		stroke: transparent;
+		borderStyle: none;
+	}
+	.fl-card {
+		fill: #1B2D32;
+		stroke: #2B4148;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-topbar {
+		fill: #16262A;
+		stroke: #273D43;
+		borderStyle: solid;
+	}
+	.fl-kpi-teal {
+		fill: #173536;
+		stroke: #2B6B68;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-kpi-amber {
+		fill: #352915;
+		stroke: #755825;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-kpi-red {
+		fill: #3B1F1C;
+		stroke: #823E37;
+		borderStyle: solid;
+		borderRadius: 8;
+	}
+	.fl-title, text.fl-title {
+		stroke: #EEF3F2;
+		fontSize: 20px;
+		fontWeight: bold;
+	}
+	.fl-subtitle, text.fl-subtitle {
+		stroke: #9CB4B7;
+		fontSize: 12px;
+	}
+	.fl-section, text.fl-section {
+		stroke: #6ED0CB;
+		fontSize: 11px;
+		fontWeight: bold;
+	}
+	.fl-label, text.fl-label {
+		stroke: #BACBCA;
+		fontSize: 12px;
+	}
+	.fl-value, text.fl-value {
+		stroke: #F0F5F4;
+		fontSize: 13px;
+		fontWeight: bold;
+	}
+	.fl-kpi-num, text.fl-kpi-num {
+		stroke: #F0F5F4;
+		fontSize: 26px;
+		fontWeight: bold;
+	}
+	.fl-kpi-red-num, text.fl-kpi-red-num {
+		stroke: #F08B7E;
+		fontSize: 26px;
+		fontWeight: bold;
+	}
+	.fl-kpi-amber-num, text.fl-kpi-amber-num {
+		stroke: #E9BA63;
+		fontSize: 26px;
+		fontWeight: bold;
+	}
+	.fl-nav-btn, button.fl-nav-btn {
+		fill: transparent;
+		stroke: #C9D8D8;
+		borderStyle: none;
+		textAlign: left;
+		fontSize: 12px;
+	}
+	.fl-nav-active, button.fl-nav-active {
+		fill: #1C8C87;
+		stroke: #FFFFFF;
+		borderStyle: none;
+		borderRadius: 6;
+		textAlign: left;
+		fontSize: 12px;
+		fontWeight: bold;
+	}
+	.fl-btn-primary, button.fl-btn-primary {
+		fill: #1C8C87;
+		stroke: #FFFFFF;
+		borderStyle: none;
+		borderRadius: 6;
+		textAlign: center;
+		fontSize: 12px;
+		fontWeight: bold;
+	}
+	.fl-btn-secondary, button.fl-btn-secondary {
+		fill: #263B41;
+		stroke: #EEF3F2;
+		borderStyle: solid;
+		borderRadius: 6;
+		textAlign: center;
+		fontSize: 12px;
+	}
+	.fl-btn-brass, button.fl-btn-brass {
+		fill: #C7953B;
+		stroke: #132024;
+		borderStyle: none;
+		borderRadius: 6;
+		textAlign: center;
+		fontSize: 12px;
+		fontWeight: bold;
+	}
+	.fl-list, listbox.fl-list {
+		fill: #1B2D32;
+		alternateFill: automaticAlternate;
+		stroke: #EEF3F2;
+		verticalAlign: middle;
+		fontSize: 12px;
+	}
+	.fl-input, input.fl-input {
+		fill: #142226;
+		stroke: #EEF3F2;
+		borderStyle: solid;
+		borderRadius: 4;
+		fontSize: 12px;
+	}
+	.fl-ref-accent {
+		fill: #4AB7B2;
+		visibility: hidden;
+	}
+	.fl-ref-exceed {
+		fill: #3B1F1C;
+		visibility: hidden;
+	}
+	.fl-ref-warn {
+		fill: #352915;
+		visibility: hidden;
+	}
+}
+
+/* Fixed Print Document Palette — ALWAYS light archival styling, independent of UI dark mode */
+.fl-print-page {
+	fill: #FFFFFF;
+	stroke: transparent;
+}
+.fl-print-banner {
+	fill: #163238;
+	stroke: transparent;
+}
+.fl-print-title, text.fl-print-title {
+	stroke: #FFFFFF;
+	fontSize: 16px;
+	fontWeight: bold;
+}
+.fl-print-subtitle, text.fl-print-subtitle {
+	stroke: #DFB05A;
+	fontSize: 10px;
+}
+.fl-print-heading, text.fl-print-heading {
+	stroke: #0E6E6B;
+	fontSize: 10px;
+	fontWeight: bold;
+}
+.fl-print-body, text.fl-print-body {
+	stroke: #1E2B2E;
+	fontSize: 9px;
+}
+.fl-print-meta, text.fl-print-meta {
+	stroke: #2C3E42;
+	fontSize: 9px;
+}
+.fl-print-rule {
+	fill: #D7D1C4;
+	stroke: transparent;
+}
+.fl-print-box {
+	fill: #F6F4EF;
+	stroke: #D7D1C4;
+	borderStyle: solid;
+}
+.fl-print-footer, text.fl-print-footer {
+	stroke: #5A6D70;
+	fontSize: 8px;
+}
