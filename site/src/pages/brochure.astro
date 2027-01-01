@@ -1,0 +1,661 @@
+---
+import { siteData } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FieldLedger — Executive Brochure · Clearbrook Environmental</title>
+    <style>
+      :root {
+        --ink: #12252a;
+        --muted: #4b5f63;
+        --soft: #6f8285;
+        --teal: #176064;
+        --teal-pale: #e3eeec;
+        --brass: #a1762c;
+        --rust: #aa4428;
+        --paper: #fcfbf8;
+        --line: #d7ddd9;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+        --mono: "SF Mono", ui-monospace, Menlo, monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: #e6e7e2;
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #102429;
+        color: #f4f6f3;
+        padding: 12px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.88rem;
+      }
+
+      .toolbar a, .toolbar button {
+        color: #f4f6f3;
+        text-decoration: none;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.22);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        margin: 22px auto;
+        background: var(--paper);
+        box-shadow: 0 18px 48px rgba(16,36,41,0.18);
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Cover Page */
+      .cover-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+      }
+
+      .cover-top-wash {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(247,246,241,0.94) 0%, rgba(247,246,241,0.72) 24%, rgba(247,246,241,0.0) 44%, rgba(11,29,34,0.86) 100%);
+      }
+
+      .cover-inner {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 20mm 18mm 18mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .kicker {
+        font-family: var(--mono);
+        font-size: 8.5pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      .cover-title {
+        font-family: var(--serif);
+        font-size: 46pt;
+        line-height: 1.0;
+        letter-spacing: -0.025em;
+        margin: 10pt 0 10pt;
+        color: #102429;
+      }
+
+      .cover-sub {
+        font-size: 13pt;
+        line-height: 1.45;
+        max-width: 135mm;
+        color: #31484d;
+        margin: 0;
+      }
+
+      .cover-foot {
+        color: #f4f6f3;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-top: 1px solid rgba(255,255,255,0.28);
+        padding-top: 12pt;
+      }
+
+      .cover-foot small {
+        display: block;
+        font-family: var(--mono);
+        font-size: 7.5pt;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(244,246,243,0.75);
+      }
+
+      .cover-foot strong {
+        display: block;
+        font-size: 10.5pt;
+        margin-top: 3pt;
+      }
+
+      /* Interior pages */
+      .page-body {
+        padding: 13mm 15mm 11mm;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .running-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 5pt;
+        margin-bottom: 11pt;
+        font-family: var(--mono);
+        font-size: 7.2pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-size: 21pt;
+        font-weight: 500;
+        line-height: 1.09;
+        margin: 4pt 0 7pt;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      h3 {
+        font-size: 9.8pt;
+        font-weight: 650;
+        margin: 0 0 3pt;
+        color: var(--ink);
+      }
+
+      p.lead {
+        font-size: 9.5pt;
+        line-height: 1.48;
+        color: var(--muted);
+        margin: 0 0 10pt;
+      }
+
+      .img-frame {
+        border-radius: 6pt;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #fff;
+        margin: 4pt 0 10pt;
+      }
+
+      .img-frame img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .img-cap {
+        padding: 5pt 9pt;
+        font-family: var(--mono);
+        font-size: 6.8pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--soft);
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .cols-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10pt;
+      }
+
+      .cols-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8pt;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 6pt;
+        padding: 9pt 10pt;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 8.1pt;
+        line-height: 1.42;
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 6.3pt;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--teal);
+        background: var(--teal-pale);
+        padding: 2pt 6pt;
+        border-radius: 99pt;
+        margin-bottom: 4pt;
+        font-weight: 600;
+      }
+
+      .badge.rust { color: var(--rust); background: #f8e7e1; }
+      .badge.brass { color: var(--brass); background: #f6eedc; }
+
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line);
+        border-radius: 6pt;
+        overflow: hidden;
+        background: #fff;
+        margin: 8pt 0 10pt;
+      }
+
+      .kpi {
+        padding: 8pt 9pt;
+        border-right: 1px solid var(--line);
+      }
+      .kpi:last-child { border-right: none; }
+      .kpi small {
+        display: block;
+        font-family: var(--mono);
+        font-size: 6.3pt;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+      .kpi strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 11.5pt;
+        margin-top: 2pt;
+        color: var(--ink);
+      }
+
+      table.clean {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.9pt;
+        margin-top: 4pt;
+      }
+
+      table.clean th, table.clean td {
+        text-align: left;
+        padding: 4.8pt 5pt;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        line-height: 1.35;
+      }
+
+      table.clean th {
+        font-family: var(--mono);
+        font-size: 6.5pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+
+      .running-foot {
+        margin-top: auto;
+        padding-top: 6pt;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 6.8pt;
+        color: var(--soft);
+        letter-spacing: 0.06em;
+      }
+
+      .cta-band {
+        background: #102429;
+        color: #f4f6f3;
+        border-radius: 7pt;
+        padding: 10pt 14pt;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12pt;
+        margin-top: 10pt;
+      }
+
+      .cta-band strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 12.5pt;
+        font-weight: 500;
+      }
+
+      .cta-band span {
+        font-size: 8pt;
+        color: rgba(244,246,243,0.78);
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      @media print {
+        body { background: none; }
+        .toolbar { display: none !important; }
+        .sheet {
+          margin: 0;
+          box-shadow: none;
+          width: 210mm;
+          height: 297mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div><strong>FieldLedger Brochure</strong> · 4-page A4 print layout</div>
+      <div style="display:flex;gap:10px;">
+        <a href={base}>← Back to Site</a>
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- PAGE 1: COVER -->
+    <article class="sheet">
+      <img class="cover-bg" src={`${base}images/brochure-cover.jpg`} alt="Geological aquifer cross-section" />
+      <div class="cover-top-wash"></div>
+      <div class="cover-inner">
+        <div>
+          <div class="kicker">Clearbrook Environmental · Product Monograph</div>
+          <h1 class="cover-title">FieldLedger</h1>
+          <p class="cover-sub">
+            Defensible environmental sampling and laboratory chain of custody — engineered as a native 4D desktop application from field visit to signed report snapshot.
+          </p>
+        </div>
+
+        <div class="cover-foot">
+          <div>
+            <small>Platform</small>
+            <strong>Native 4D Desktop · ORDA</strong>
+          </div>
+          <div>
+            <small>Focus Domains</small>
+            <strong>River · Groundwater · Soil · Industrial</strong>
+          </div>
+          <div style="text-align:right;">
+            <small>Edition</small>
+            <strong>2027 Release Brief</strong>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PAGE 2: ARCHITECTURE -->
+    <article class="sheet">
+      <div class="page-body">
+        <div class="running-head">
+          <span>FieldLedger · Clearbrook Environmental</span>
+          <span>02 / Field-to-Lab Architecture</span>
+        </div>
+
+        <div class="kicker">The Operational Challenge</div>
+        <h2>Every measured value deserves an unbroken chain of evidence.</h2>
+        <p class="lead">
+          Environmental consultancies cannot rely on disconnected spreadsheets and email attachments when councils,
+          regulators, and courts ask where a sample came from, who held it, whether holding times were respected,
+          or which guideline version triggered an exceedance. FieldLedger unifies the entire lifecycle inside one
+          transactional native 4D relational system.
+        </p>
+
+        <div class="img-frame">
+          <img src={`${base}images/hydrology-network.jpg`} style="height:78mm;" alt="Watershed to laboratory network" />
+          <div class="img-cap">
+            <span>Figure 1 — Watershed, aquifer piezometer, and analytical laboratory lineage</span>
+            <span>ORDA Relational Model</span>
+          </div>
+        </div>
+
+        <div class="cols-2" style="margin-top:4pt;">
+          <div class="card">
+            <span class="badge">Stage 01 · Planning</span>
+            <h3>Projects, Sites &amp; Sampling Plans</h3>
+            <p>Authorise client projects with sampling locations, matrices, target analytes, approved analytical methods, reporting limits, frequencies, and versioned regulatory criteria.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Stage 02 · Field Capture</span>
+            <h3>Visits, GPS &amp; Live Weather</h3>
+            <p>Record field observations, coordinates, site conditions, plan deviations, and cached Open-Meteo weather/elevation telemetry with retrieval timestamps and provenance.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Stage 03 · Custody</span>
+            <h3>Containers, Seals &amp; Transfers</h3>
+            <p>Assign never-recycled sample IDs, print container labels and chain-of-custody manifests, and enforce custodian-only handoffs with tamper-seal and receipt condition logs.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Stage 04 · Reporting</span>
+            <h3>Validation &amp; Frozen Snapshots</h3>
+            <p>Ingest immutable lab results, capture superseding revisions with provenance, derive exceedances against versioned criteria, and issue review-gated PDF snapshots.</p>
+          </div>
+        </div>
+
+        <div class="kpi-strip" style="margin-top:14pt;">
+          <div class="kpi"><small>Runtime</small><strong>{siteData.target4D}</strong></div>
+          <div class="kpi"><small>Dependencies</small><strong>Zero Plugins</strong></div>
+          <div class="kpi"><small>Acceptance</small><strong>{siteData.testSummary}</strong></div>
+          <div class="kpi"><small>Work Time</small><strong>{siteData.totalDuration}</strong></div>
+        </div>
+
+        <div class="running-foot">
+          <span>Clearbrook Environmental · FieldLedger</span>
+          <span>Page 2 of 4</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PAGE 3: CONTROLS & SCENARIO -->
+    <article class="sheet">
+      <div class="page-body">
+        <div class="running-head">
+          <span>FieldLedger · Clearbrook Environmental</span>
+          <span>03 / Custody Controls &amp; Scenario</span>
+        </div>
+
+        <div class="kicker">Enforced Domain Rules</div>
+        <h2>Integrity protected inside transactions, not spreadsheets.</h2>
+        <p class="lead">
+          FieldLedger separates domain logic from presentation inside ORDA entity classes and transactional services.
+          Invalid sequences fail atomically with rollback so records remain consistent under real-world pressure.
+        </p>
+
+        <div class="cols-3" style="margin-bottom:14pt;">
+          <div class="card">
+            <span class="badge">Identity</span>
+            <h3>Non-Recycled IDs</h3>
+            <p>Monotonic persistent sequence guarantees sample identifiers stay unique forever — never reused after voids.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Custody</span>
+            <h3>Authorised Handoffs</h3>
+            <p>Only the active custodian can initiate the next transfer, with chronological timestamp and receiving party checks.</p>
+          </div>
+          <div class="card">
+            <span class="badge rust">Validation</span>
+            <h3>Holding-Time Gates</h3>
+            <p>Rejects lab submissions incompatible with sample matrix, container, preservative, or expired holding time.</p>
+          </div>
+          <div class="card">
+            <span class="badge brass">Auditability</span>
+            <h3>Immutable Results</h3>
+            <p>Original laboratory measurements are locked; corrections append a superseding record with full provenance.</p>
+          </div>
+          <div class="card">
+            <span class="badge brass">Versioning</span>
+            <h3>Criteria Protection</h3>
+            <p>Exceedance status derives from qualifier and criterion version; guideline updates never alter issued reports.</p>
+          </div>
+          <div class="card">
+            <span class="badge rust">Release Gate</span>
+            <h3>Review-Gated PDFs</h3>
+            <p>Controlled reports cannot be issued until every mandatory QA check and scientist review is completed.</p>
+          </div>
+        </div>
+
+        <div class="cols-2">
+          <div class="img-frame" style="margin:0;">
+            <img src={`${base}images/field-cooler.jpg`} style="height:48mm;" alt="Chilled sample transport cooler" />
+            <div class="img-cap"><span>Field Transport Cooler</span><span>6 GW + 1 Blank</span></div>
+          </div>
+          <div class="img-frame" style="margin:0;">
+            <img src={`${base}images/lab-custody.jpg`} style="height:48mm;" alt="Sealed borosilicate and amber sample vials" />
+            <div class="img-cap"><span>Laboratory Receipt</span><span>Tamper-Sealed</span></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:11pt;font-size:11.5pt;font-family:var(--serif);font-weight:500;">Groundwater Demonstration Scenario</h3>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th style="width:22%;">Phase</th>
+              <th style="width:36%;">Event</th>
+              <th>Enforced Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Field Collection</strong></td>
+              <td>6 groundwater monitoring samples + 1 field blank logged with GPS &amp; preservation</td>
+              <td>Unique IDs minted; Open-Meteo weather cached with timestamp provenance</td>
+            </tr>
+            <tr>
+              <td><strong>2. Lab Receipt</strong></td>
+              <td>1 sample arrives outside its approved holding-time boundary</td>
+              <td>Incompatible analysis rejected at receipt; remaining valid analyses accepted</td>
+            </tr>
+            <tr>
+              <td><strong>3. Result &amp; QA</strong></td>
+              <td>Remaining results include a guideline exceedance; original value flagged</td>
+              <td>Derived exceedance reviewed; corrections use superseding revision chain</td>
+            </tr>
+            <tr>
+              <td><strong>4. Controlled Issue</strong></td>
+              <td>Reviewing scientist signs off once all QA checks complete</td>
+              <td>Immutable snapshot frozen with methods, qualifiers, values &amp; criterion versions</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="running-foot">
+          <span>Clearbrook Environmental · FieldLedger</span>
+          <span>Page 3 of 4</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PAGE 4: TECHNICAL PROFILE -->
+    <article class="sheet">
+      <div class="page-body">
+        <div class="running-head">
+          <span>FieldLedger · Clearbrook Environmental</span>
+          <span>04 / Documents, APIs &amp; Evidence</span>
+        </div>
+
+        <div class="kicker">Native Delivery &amp; Controlled Outputs</div>
+        <h2>Purpose-built desktop craft with paper-first reporting.</h2>
+        <p class="lead">
+          FieldLedger runs as a pure native 4D desktop application — zero web server, zero REST server, zero paid services,
+          and zero third-party plugins. Light, dark, and named desktop themes persist outside business data and never
+          alter printed document typography.
+        </p>
+
+        <div class="img-frame">
+          <img src={`${base}images/hero-fieldledger.jpg`} style="height:56mm;object-position:center;" alt="River monitoring station" />
+          <div class="img-cap">
+            <span>Clearbrook Environmental — Field Operations &amp; Telemetry</span>
+            <span>Native 4D Desktop</span>
+          </div>
+        </div>
+
+        <div class="cols-2" style="margin-bottom:14pt;">
+          <div class="card">
+            <span class="badge">Native Print Engine</span>
+            <h3>Controlled Document Suite</h3>
+            <p>
+              Generates Chain-of-Custody Manifests, Controlled Analytical Report Snapshots, Sample Bottle Labels,
+              and Field Summary PDFs directly from persisted records using dedicated light-paper print forms.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge">HTTP Client</span>
+            <h3>Live Public API Enrichment</h3>
+            <p>
+              Queries Open-Meteo (historical/current weather &amp; elevation) and Nominatim (reverse geocoding) with
+              rate-limit discipline, local caching, provenance timestamps, and full offline resilience.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="font-size:12pt;font-family:var(--serif);font-weight:500;">Key Workspaces &amp; Capabilities</h3>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>Workspace</th>
+              <th>Primary Users</th>
+              <th>Core Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Project Dashboard &amp; Exceptions</strong></td><td>Project &amp; Reviewing Scientists</td><td>Live counts, overdue holds, open exceedances, pending sign-offs</td></tr>
+            <tr><td><strong>Sampling Calendar &amp; Site Map</strong></td><td>Field Technicians</td><td>Scheduled rounds, matrices, coordinates, weather context</td></tr>
+            <tr><td><strong>Sample Register &amp; Custody Timeline</strong></td><td>Sample Custodians</td><td>Container specs, seals, sequential handoffs, transfer exceptions</td></tr>
+            <tr><td><strong>Lab Manifest &amp; Result Validation</strong></td><td>Laboratory Coordinators</td><td>Receipt condition, test acceptance/rejection, revision history</td></tr>
+            <tr><td><strong>Exceedance Review &amp; Reports</strong></td><td>Reviewing Scientists</td><td>Versioned criteria checks, QA release gate, frozen PDF snapshots</td></tr>
+            <tr><td><strong>Global Search, Audit &amp; Walkthrough</strong></td><td>All Roles</td><td>Faceted saved searches, immutable audit log, guided scenario tour</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cta-band">
+          <div>
+            <strong>Explore source, PDFs, and acceptance evidence</strong>
+            <span>github.com/miyako/4d-demo-fieldledger-ai · miyako.github.io/4d-demo-fieldledger-ai</span>
+          </div>
+          <div style="text-align:right;font-family:var(--mono);font-size:7.5pt;color:#a9d9d7;">
+            {siteData.totalTokens} TOKENS<br />
+            {siteData.totalDuration}
+          </div>
+        </div>
+
+        <div class="running-foot">
+          <span>Clearbrook Environmental · FieldLedger</span>
+          <span>Page 4 of 4</span>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>

@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteData } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout
+  title="FieldLedger — Environmental Sampling & Chain of Custody in Native 4D"
+  description="Clearbrook Environmental's native 4D desktop records system for defensible field-to-laboratory chain of custody, criteria versioning, exceedance review, and immutable report snapshots."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-frame">
+        <img
+          class="hero-media"
+          src={`${base}images/hero-fieldledger.jpg`}
+          alt="Freshwater river and stainless steel groundwater monitoring piezometer station at dawn"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow">Native 4D Desktop Application · Frontier Challenge Build</div>
+          <h1>Defensible provenance,<br />from aquifer to signed report.</h1>
+          <p class="lede">
+            FieldLedger gives Clearbrook Environmental a single native 4D workspace for sampling plans,
+            field visits, tamper-sealed custody transfers, holding-time validation, superseding lab results,
+            and immutable analytical report snapshots.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={`${base}brochure/`}>Open Print Brochure</a>
+            <a class="btn btn-ghost" href={`${base}#screenshots`}>Explore App Previews ↓</a>
+            <a class="btn btn-ghost" href="https://github.com/miyako/4d-demo-fieldledger-ai">View Source ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <dl class="hero-meta">
+        <div class="metric-cell">
+          <dt>Runtime Target</dt>
+          <dd>{siteData.target4D}</dd>
+          <small>ORDA · Native forms &amp; printing</small>
+        </div>
+        <div class="metric-cell">
+          <dt>Acceptance Suite</dt>
+          <dd>{siteData.testSummary}</dd>
+          <small>{siteData.compileStatus}</small>
+        </div>
+        <div class="metric-cell">
+          <dt>External Context</dt>
+          <dd>Live HTTP APIs</dd>
+          <small>Cached with provenance timestamps</small>
+        </div>
+        <div class="metric-cell">
+          <dt>Build Footprint</dt>
+          <dd>{siteData.totalDuration}</dd>
+          <small>{siteData.totalTokens} tokens tracked</small>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="workflow" class="band">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">End-to-End Architecture</div>
+        <h2 style="margin-top:10px;">Every sample carries its full physical and analytical lineage.</h2>
+        <p style="margin-top:14px;color:var(--ink-secondary);">
+          Built around a normalised relational catalog rather than flattened JSON blobs, FieldLedger links
+          every issued figure back through its laboratory method, qualifier, receiving seal, custodian chain,
+          preservation check, field visit, and project criterion revision.
+        </p>
+
+        <div class="stage-list">
+          <div class="stage-item">
+            <div class="stage-num">01</div>
+            <div>
+              <h3>Plan &amp; Site Register</h3>
+              <p>Define client projects, sampling sites, matrices, target analytes, approved methods, reporting limits, and versioned criteria.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">02</div>
+            <div>
+              <h3>Field Visit &amp; Registration</h3>
+              <p>Capture GPS, Open-Meteo weather &amp; elevation, site conditions, plan deviations, and mint unique non-recycled sample IDs with container &amp; preservation specs.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">03</div>
+            <div>
+              <h3>Custody &amp; Lab Manifest</h3>
+              <p>Generate bottle labels and chain-of-custody manifests; enforce custodian-only transfers, tamper seals, holding-time windows, and receipt exceptions.</p>
+            </div>
+          </div>
+          <div class="stage-item">
+            <div class="stage-num">04</div>
+            <div>
+              <h3>Validation &amp; Frozen Report</h3>
+              <p>Record immutable lab results, superseding revisions with provenance, derived exceedances, and gate report issuance until reviews and QA checks pass.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="art-card" style="margin:0;">
+        <img
+          src={`${base}images/hydrology-network.jpg`}
+          alt="Isometric watershed-to-laboratory sampling network showing surface river, aquifer wells, and analytical laboratory"
+        />
+        <figcaption class="art-caption">
+          <span>FIG 01 · FIELD-TO-LABORATORY LINEAGE</span>
+          <span>CLEARBROOK</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="rules" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Transactional Integrity</div>
+          <h2 style="margin-top:10px;">Six non-negotiable domain invariants.</h2>
+        </div>
+        <p>
+          Business rules live in ORDA entity classes and transactional domain services — never only in form scripts —
+          so invalid operations fail atomically with zero partial writes.
+        </p>
+      </div>
+
+      <div class="rule-grid">
+        <article class="rule-card">
+          <span class="rule-badge">Identity</span>
+          <h3>Unique, Never-Recycled IDs</h3>
+          <p>Sample identifiers are minted monotonically against a persistent sequence ledger. Even voided or deleted drafts never return an ID to circulation.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-badge">Custody</span>
+          <h3>Single-Custodian Transfers</h3>
+          <p>Every transfer validates the active custodian, timestamp ordering, receiving party, and seal state. Out-of-order or unauthorised handoffs are rejected.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-badge rust">Validation</span>
+          <h3>Matrix, Container &amp; Holding Time</h3>
+          <p>Incompatible matrix/container/preservative pairings and analyses submitted past their holding-time boundary are blocked before manifest commit.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-badge brass">Immutability</span>
+          <h3>Superseding Result Provenance</h3>
+          <p>Original laboratory results cannot be overwritten. Corrections append a linked revision recording author, reason, timestamp, and predecessor ID.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-badge brass">Versioning</span>
+          <h3>Derived Exceedances &amp; Criteria</h3>
+          <p>Exceedance flags derive dynamically from the applicable criterion and qualifier; later criteria revisions never rewrite previously issued reports.</p>
+        </article>
+        <article class="rule-card">
+          <span class="rule-badge rust">Release Gate</span>
+          <h3>Review-Gated Report Snapshots</h3>
+          <p>Issuing a controlled report freezes methods, values, qualifiers, and criteria into an immutable snapshot — blocked until every required QA review completes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split reverse">
+      <div style="display:grid;gap:18px;">
+        <figure class="art-card" style="margin:0;">
+          <img
+            src={`${base}images/field-cooler.jpg`}
+            alt="Insulated slate transport cooler with six tamper-sealed groundwater bottles and brass thermometer probe"
+          />
+          <figcaption class="art-caption">
+            <span>FIG 02 · CHILLED CUSTODY TRANSPORT</span>
+            <span>4 °C TARGET</span>
+          </figcaption>
+        </figure>
+        <figure class="art-card" style="margin:0;">
+          <img
+            src={`${base}images/lab-custody.jpg`}
+            alt="Three borosilicate and amber groundwater sample vials with teal tamper seals and stainless bailer"
+          />
+          <figcaption class="art-caption">
+            <span>FIG 03 · LABORATORY RECEIPT &amp; QA</span>
+            <span>PRESERVED</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div>
+        <div class="eyebrow">Demonstration Scenario</div>
+        <h2 style="margin-top:10px;">Six groundwater samples, one blank, one expired test, one exceedance.</h2>
+        <p style="margin-top:14px;color:var(--ink-secondary);">
+          On first launch, FieldLedger seeds a deterministic multi-project dataset centred on the Clearbrook groundwater
+          monitoring round so reviewers can inspect normal activity, real exceptions, and signed reports immediately.
+        </p>
+
+        <div class="scenario-grid" style="grid-template-columns:1fr 1fr;margin-top:26px;">
+          <article class="scenario-step">
+            <span class="tag">Step 01 · Field</span>
+            <h3>6 Samples + Field Blank</h3>
+            <p>Collected across monitoring wells with unique IDs, depth, GPS, preservation tags, and cached Open-Meteo weather.</p>
+          </article>
+          <article class="scenario-step warn">
+            <span class="tag">Step 02 · Receipt</span>
+            <h3>Holding-Time Rejection</h3>
+            <p>One sample arrives outside its holding-time window; the incompatible analysis is rejected while valid tests proceed.</p>
+          </article>
+          <article class="scenario-step brass">
+            <span class="tag">Step 03 · QA Review</span>
+            <h3>Exceedance &amp; Revision</h3>
+            <p>A laboratory result exceeds its project criterion, undergoes review, and preserves full revision provenance without mutating originals.</p>
+          </article>
+          <article class="scenario-step">
+            <span class="tag">Step 04 · Snapshot</span>
+            <h3>Signed PDF Issuance</h3>
+            <p>Once all QA gates pass, the report freezes methods, values, qualifiers, and criterion versions into a permanent reprintable snapshot.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Application Previews</div>
+          <h2 style="margin-top:10px;">Genuine 4D forms across light &amp; dark appearances.</h2>
+        </div>
+        <p>
+          Each image is explicitly labelled as either a live 4D runtime screenshot or a static
+          <code>fourdform</code> design preview.
+        </p>
+      </div>
+
+      {siteData.screenshots.length > 0 ? (
+        <div class="shot-grid">
+          {siteData.screenshots.map((shot) => (
+            <figure class="shot-card" style="margin:0;">
+              <img src={`${base}${shot.src}`} alt={shot.title} loading="lazy" />
+              <figcaption class="shot-meta">
+                <div class="shot-top">
+                  <h3>{shot.title}</h3>
+                  <span class={`pill ${shot.kind === 'static' ? 'static' : ''}`}>
+                    {shot.kind === 'runtime' ? '4D Runtime' : 'Static Preview'}
+                  </span>
+                </div>
+                <p>{shot.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="telemetry-box">
+          <p style="color:var(--ink-secondary);">Screenshots are populated during verification.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section id="documents" class="band">
+    <div class="wrap">
+      <div class="brochure-panel">
+        <div class="brochure-cover-wrap">
+          <img
+            src={`${base}images/brochure-cover.jpg`}
+            alt="Geological cross-section of river channel, soil horizons, and mineral-teal groundwater aquifer"
+          />
+        </div>
+        <div>
+          <div class="eyebrow">Controlled Documents &amp; Brochure</div>
+          <h2 style="margin-top:10px;">Print-grade PDFs built independently of screen appearance.</h2>
+          <p style="margin-top:14px;color:var(--ink-secondary);">
+            Every operational document renders from real database records with its own light-paper typographic
+            system — dark-mode UI themes never leak into printed chain-of-custody manifests, labels, or issued analytical reports.
+          </p>
+
+          <div class="btn-row" style="margin-top:22px;">
+            <a class="btn btn-primary" href={`${base}brochure/`}>View Interactive Brochure</a>
+            <a class="btn btn-ghost" href={`${base}samples/fieldledger-brochure.pdf`}>Download Brochure PDF ↓</a>
+          </div>
+
+          <div class="doc-grid">
+            {siteData.documents.map((doc) => (
+              <a class="doc-item" href={`${base}${doc.href}`}>
+                <div>
+                  <strong>{doc.title}</strong>
+                  <span>{doc.subtitle}</span>
+                </div>
+                <span class="pill">{doc.sizeLabel}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telemetry" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Build &amp; Validation Telemetry</div>
+          <h2 style="margin-top:10px;">Transparent time, token, and verification ledger.</h2>
+        </div>
+        <p>
+          Work time and token metrics tracked directly from the build sessions and mirrored in <code>README.md</code>.
+        </p>
+      </div>
+
+      <div class="telemetry-box">
+        <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:baseline;">
+          <div>
+            <div class="eyebrow">Total Working Time</div>
+            <div class="serif" style="font-size:2rem;margin-top:4px;">{siteData.totalDuration}</div>
+          </div>
+          <div>
+            <div class="eyebrow">Total Tokens</div>
+            <div class="serif" style="font-size:2rem;margin-top:4px;">{siteData.totalTokens}</div>
+          </div>
+          <div>
+            <div class="eyebrow">External APIs</div>
+            <div style="font-size:0.96rem;margin-top:8px;color:var(--ink-secondary);">{siteData.apiSummary}</div>
+          </div>
+        </div>
+
+        {siteData.telemetry.length > 0 && (
+          <table class="telemetry-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Session</th>
+                <th style="text-align:right;">Tokens</th>
+                <th style="text-align:right;">Work Time</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {siteData.telemetry.map((row) => (
+                <tr>
+                  <td><strong>{row.phase}</strong></td>
+                  <td>{row.session}</td>
+                  <td class="num">{row.tokens}</td>
+                  <td class="num">{row.duration}</td>
+                  <td style="color:var(--ink-secondary);">{row.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
