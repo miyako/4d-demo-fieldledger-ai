@@ -22,6 +22,8 @@ Thumbs.db
 /tools/4dcli/
 
 # Astro featured site build artifacts
+!/site/src/data/
+!/site/src/data/**
 /site/node_modules/
 /site/dist/
 /site/.astro/
